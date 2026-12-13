@@ -40,6 +40,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check built asset paths are relative
+        run: |
+          if grep -qE '(src|href)="/[^"]' dist/index.html; then
+            echo "Absolute asset path found in dist/index.html"
+            exit 1
+          fi
+
       - name: Set up Pages
         uses: actions/configure-pages@v5
         with:

@@ -6,7 +6,13 @@
 <title>Piano Without Sheet Music — Roadmap to Pro</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0d0b'/%3E%3Crect x='9' y='13' width='46' height='30' rx='4' fill='%23f3ead8'/%3E%3Crect x='19' y='13' width='7' height='18' fill='%23111'/%3E%3Crect x='28.5' y='13' width='7' height='18' fill='%23111'/%3E%3Crect x='38' y='13' width='7' height='18' fill='%23111'/%3E%3Ccircle cx='32' cy='52' r='5' fill='%23d4a24e'/%3E%3Cpath d='M36 52V40l9-2v12' stroke='%23d4a24e' stroke-width='3' fill='none'/%3E%3C/svg%3E" type="image/svg+xml">
 <meta name="theme-color" content="#0e0d0b">
-<script>(function(){var t=null;try{t=localStorage.getItem('piano-theme');}catch(e){} if(t!=='light'&&t!=='dark'){try{t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}catch(e){t='dark';}} document.documentElement.dataset.theme=t;})();</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Piano Without Sheet Music — Roadmap to Pro">
+<meta property="og:description" content="A checkable roadmap from first chord to playing gigs by ear — no staff notation. Scales, chords, ear training and real songs.">
+<meta property="og:url" content="https://perry-jacobs.github.io/piano-roadmap/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://perry-jacobs.github.io/piano-roadmap/">
+<script>(function(){var t=null;window.__pianoThemeKey='piano-theme';try{t=localStorage.getItem(window.__pianoThemeKey);}catch(e){} if(t!=='light'&&t!=='dark'){try{t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}catch(e){t='dark';}} document.documentElement.dataset.theme=t;})();</script>
 <style>
   :root{
     --bg:#0e0d0b; --panel:#171512; --panel2:#1f1c17; --line:#2e2a22;
@@ -62,6 +68,8 @@
   .wkey.hit{background:linear-gradient(#ffe1a0,#d4a24e);color:#4a3205}
   .bkey{position:absolute;top:0;width:4.2%;height:60%;background:linear-gradient(#3a3a3a,#050505);border:1px solid #000;border-radius:0 0 5px 5px;z-index:3;color:#ccc;font-size:9px;display:flex;align-items:flex-end;justify-content:center;padding:0 0 5px;font-family:inherit}
   .bkey.hit{background:linear-gradient(#e8b45a,#9a6b1f);color:#1a1200}
+  .wkey.hit-soft{background:linear-gradient(#f7e3b0,#e6c87e);color:#6b5316}
+  .bkey.hit-soft{background:linear-gradient(#a87f3d,#6e531f);color:#f3ead8}
   .piano button.pressed{filter:brightness(.88);box-shadow:inset 0 0 0 2px rgba(0,0,0,.28)}
   .chord-info{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
   .pill{background:var(--pill);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
@@ -102,7 +110,7 @@
   /* ---- theme, icons, reference dropdowns, responsive refinements ---- */
   html[data-theme="light"]{
     --bg:#f6f1e4; --panel:#fffdf6; --panel2:#f1e9d4; --line:#ddd0b4;
-    --ivory:#241c0e; --muted:#6f6350; --gold:#a87b24; --gold2:#7c5510;
+    --ivory:#241c0e; --muted:#6f6350; --gold:#856013; --gold2:#7c5510;
     --green:#3e7d3a; --mile:#256b2e; --mile-border:#9dbb96; --drill:#f1e9d4; --pill:#efe6cf; --done-bg:#edf3e3;
     --note-bg:#f7ecd0; --note-text:#6b5410; color-scheme:light;
   }
@@ -163,7 +171,7 @@
   @media(max-width:480px){
     .hero-tools>*{flex:1 1 100%;justify-content:center}
     .piano{height:104px}
-    .bkey{font-size:0}
+    .bkey{font-size:8px}
     .ref-link{gap:9px;padding:9px 8px}
     .task-main{gap:10px}
     .theme-toggle{width:50px;height:50px}
@@ -231,14 +239,14 @@
         <option value="done">Show: Completed</option>
       </select>
       <button type="button" id="continueBtn" class="primary"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span id="continueLabel">Continue where I left off</span></button>
-      <button type="button" id="printBtn"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg><span>Print roadmap</span></button>
+      <button type="button" id="printBtn"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg><span>Print full roadmap</span></button>
       <button type="button" id="expandRefs"><svg class="ic" aria-hidden="true"><use href="#i-chevrons-up"/></svg><span>Expand all references</span></button>
       <button type="button" id="collapseRefs"><svg class="ic" aria-hidden="true"><use href="#i-chevrons-down"/></svg><span>Collapse all references</span></button>
       <button type="button" id="resetBtn"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg><span id="resetLabel">Reset all progress</span></button>
     </div>
 
     <div class="strip" id="pianoStrip" aria-hidden="true"></div>
-    <p style="color:var(--muted);font-size:12px;margin-top:10px">*For pop / worship / gigging by-ear piano. Progress auto-saves in this browser.</p>
+    <p id="saveNote" style="color:var(--muted);font-size:12px;margin-top:10px">*For pop / worship / gigging by-ear piano. Progress auto-saves in this browser.</p>
   </div>
 </header>
 
@@ -248,11 +256,11 @@
     <!-- CHORD EXPLORER -->
     <section class="card">
       <h2><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg><span>Chord Explorer</span></h2>
-      <p class="sub">This replaces sheet music. Tap a chord to hear it and see its keys. Learn these 12 and you can play most pop songs.</p>
+      <p class="sub">This replaces sheet music. Tap a chord to hear it and see its keys. Start with the core chords, then add the 7ths and flat keys (B♭, E♭) as you grow.</p>
       <div class="chips" id="chips"></div>
       <div class="piano" id="piano"></div>
       <div class="chord-info" id="chordInfo"></div>
-      <p class="sub" style="margin-top:12px">Hold a piano key to hear it ring — release to damp it, just like a real piano. Tap a chord name to hear the whole chord.</p>
+      <p class="sub" style="margin-top:12px">Hold a piano key to hear it ring — release to damp it, just like a real piano. Slide across keys to glissando, or focus a key and hold Space/Enter. Tap a chord name to hear the whole chord (bright keys = played voicing).</p>
     </section>
 
     <!-- DAILY PRACTICE -->
@@ -262,14 +270,14 @@
       <div class="timer-big" id="timerDisplay" role="timer" aria-label="Practice countdown">45:00</div>
       <div class="timer-label" id="timerLabel" aria-live="polite">Ready when you are</div>
       <div class="toolbar timer-row no-print" style="justify-content:center;margin:14px 0">
-        <button class="preset active" data-min="45">45 min</button>
-        <button class="preset" data-min="30">30 min</button>
-        <button class="preset" data-min="60">60 min</button>
-        <button class="preset" data-min="90">90 min</button>
+        <button type="button" class="preset active" data-min="45">45 min</button>
+        <button type="button" class="preset" data-min="30">30 min</button>
+        <button type="button" class="preset" data-min="60">60 min</button>
+        <button type="button" class="preset" data-min="90">90 min</button>
       </div>
       <div class="toolbar timer-row no-print" style="justify-content:center;margin:0 0 14px">
         <button type="button" id="startPause" class="primary"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span class="btn-label">Start</span></button>
-        <button id="timerReset">Reset</button>
+        <button type="button" id="timerReset">Reset</button>
       </div>
       <div>
         <div class="seg"><b>1 · Warm-up chords</b><span>5–10 min</span></div>
@@ -295,53 +303,69 @@
 </button>
 
 <script>
+(()=>{
+'use strict';
 /* ---------- small utilities: escaping, storage, icons ---------- */
-const LS={done:'piano-roadmap-v1',open:'piano-refs-open-v1',theme:'piano-theme',timer:'piano-timer-v1'}; // theme key mirrors the <head> bootstrap script -- keep in sync
+const LS={done:'piano-roadmap-v1',open:'piano-refs-open-v1',theme:window.__pianoThemeKey||'piano-theme',timer:'piano-timer-v1'}; // theme key set once in <head>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>{try{const x=new URL(u,location.href);return (x.protocol==='https:'||x.protocol==='http:')?x.href:'#';}catch(e){return '#';}};
 const slugify=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'item';
+function noteStorageUnavailable(){try{const n=document.getElementById('saveNote');if(n)n.textContent='*Saving is unavailable in this browser session (private mode?) — progress will not persist after reload.';}catch(e){}}
 const store={
  get(key,fallback){try{const raw=localStorage.getItem(key);if(raw==null)return fallback;const v=JSON.parse(raw);return v===undefined?fallback:v;}catch(e){return fallback;}},
- set(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}},
+ set(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){noteStorageUnavailable();return false;}},
  getRaw(key){try{return localStorage.getItem(key);}catch(e){return null;}},
  setRaw(key,value){try{localStorage.setItem(key,value);return true;}catch(e){return false;}},
  remove(key){try{localStorage.removeItem(key);}catch(e){}}
 };
 const icon=(name,cls)=>`<svg class="${cls||'ic'}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const ICONS={clock:icon('clock','ic sm'),check:icon('check','ic sm'),book:icon('book'),video:icon('video'),external:icon('external'),music:icon('music'),chevron:icon('chevron','ic sm ref-chev')};
-document.querySelectorAll('button').forEach(b=>{b.type='button';});
+/* button types are explicit in markup/templates */
 
 const STAGES = [
 {
- title:"Set Up & Find Your Way Around", when:"Week 1 · Days 1–7",
+ title:"Set Up & Find Your Way Around", when:"Weeks 1–2 · Foundations",
  desc:"Sit correctly, learn where notes live by touch and sound — no staff, no note names on a page.",
  tasks:[
   {t:"Set up posture & bench", d:"Bench height so forearms are level. Sit near the edge, feet flat, shoulders relaxed, fingers curved like holding a ball.", drill:"Sit and play random black/white keys for 2 min letting hands hang loose. Tension = slower later.", time:"Day 1", mile:"Hands feel relaxed after 10 min"},
+  {t:"Finger numbers & hand frame", d:"Each finger has a number: thumb 1, index 2, middle 3, ring 4, pinky 5 — mirrored on the left hand. Curve fingers like holding a ball, wrist level with the knuckles, hand hanging relaxed from the arm — not flat, not clawed.", drill:"Place RH on C-D-E-F-G with 1-2-3-4-5, LH mirrored. Lift and replace each finger slowly while saying its number. Slide the whole hand frame up and down the keyboard without collapsing.", time:"Week 1", mile:"Find fingers 1 and 5 in each hand by touch, eyes closed"},
   {t:"Learn the black-key groups (2 & 3)", d:"Every keyboard repeats: groups of 2 black keys, then 3. Learn to find C (left of the 2-group) by touch, eyes closed.", drill:"Close eyes. Find every C across the piano, then every F (left of 3-group). Repeat daily.", time:"Days 1–3", mile:"Find any C / F blindfolded, 5 in a row"},
   {t:"Know note names A–G on white keys", d:"From any C, the white keys are C D E F G A B. That's it — you only need this to read chord diagrams like “Am”.", drill:"Say names aloud while pressing C-D-E-F-G-A-B-C slowly with one finger.", time:"Days 2–4", mile:"Name any white key instantly"},
+  {t:"Five-finger patterns & relaxed touch", d:"The five-finger pattern is your home shape: RH C(1)-D(2)-E(3)-F(4)-G(5), LH ascending C(5)-D(4)-E(3)-F(2)-G(1). Almost every scale and chord starts here. Play from arm weight with a small relaxed bounce — connected (legato) or short (staccato) on purpose.", drill:"Both hands together, slow: up and down the pattern 10×. Then staccato, then legato. Shake hands loose between rounds — tension means stop and reset.", time:"Week 1", mile:"Smooth five-finger pattern in both hands, no tension"},
   {t:"Play your first melodies by ear", d:"Use falling-notes (Synthesia) videos or watch hands on YouTube. Start with one-finger / right-hand melodies you already know.", drill:"Find “Happy Birthday” or “Mary Had a Little Lamb” by trial and error. Sing first, then hunt the note.", time:"Week 1", mile:"Play a 6–8 note melody from memory"},
   {t:"Feel rhythm with a metronome", d:"Download a free metronome app. Set 70 BPM. Clap on every beat before you touch the piano.", drill:"Clap + count “1-2-3-4” to a song you love at home. Then tap left foot as your built-in metronome.", time:"Days 3–7", mile:"Clap in time for a full song"},
+  {t:"Build your daily warm-up routine", d:"Pros warm up the same way every day: (1) five-finger pattern, (2) find C/F by touch, (3) one easy melody, (4) metronome clap. Five minutes, same order, before songs — scales join this routine in Stage 2.", drill:"Set a 5-minute timer and follow the order. Tick tasks off in this roadmap as you go — consistency beats length.", time:"Daily from Week 1", mile:"Warm-up routine memorised; first 7-day streak completed"},
  ]
 },
 {
- title:"Chords — Your New Alphabet", when:"Weeks 2–6",
- desc:"Chord diagrams replace sheet music. 7 chords unlock hundreds of songs via I–vi–IV–V.",
+ title:"Chords — Your New Alphabet", when:"Weeks 2–8 · Scales & Chords",
+ desc:"Scales by touch first, then chord diagrams replace sheet music. 7 chords unlock hundreds of songs via I–vi–IV–V.",
  tasks:[
+  {t:"C major scale, one octave", d:"C-D-E-F-G-A-B-C by touch and sound, no sheet music. RH fingering 1-2-3-1-2-3-4-5 (thumb tucks under after finger 3); LH mirrors it 5-4-3-2-1-3-2-1 (fingers cross over the thumb).", drill:"Hands separately at 60 BPM, one octave up/down ×5, eyes on hands. Then both hands together. Finish by playing the C chord — home.", time:"Week 2", mile:"C scale both hands together, even and relaxed"},
+  {t:"Major scale shapes in friendly keys", d:"Same staircase feel, new start keys: G, D, F, A. Learn it by sound — whole, whole, half, whole, whole, whole, half — and how the thumb tuck changes around black keys. No notation needed.", drill:"One key per day: play the scale, then its tonic chord (G, D, F or A), then the I-vi-IV-V loop in that key.", time:"Weeks 2-3", mile:"Scales + tonic chord in G, D, F, A without notes"},
   {t:"Major chords: C, G, F, D", d:"C = C-E-G · G = G-B-D · F = F-A-C · D = D-F♯-A. Press all 3 notes together with fingers 1-3-5.", drill:"Use the Chord Explorer above. Play each chord 20×, then sing its 3 notes.", time:"Week 2", mile:"Play C, G, F without looking down"},
   {t:"Minor chords: Am, Dm, Em", d:"Am = A-C-E · Dm = D-F-A · Em = E-G-B. Minor = sadder sound, same 3-finger shape, different keys.", drill:"Alternate C → Am → F → G. This 4-chord loop is 100+ famous songs.", time:"Week 2–3", mile:"Loop C-Am-F-G at 80 BPM, no stops"},
   {t:"Clean, fast chord changes", d:"Pros aren't faster — they waste no movement. Keep fingers close to keys, move as a hand-shape.", drill:"Timer drill: 1 minute, count how many clean C→G→Am→F changes. Beat your score daily.", time:"Weeks 3–4", mile:"20+ clean changes in 60 seconds"},
+  {t:"Chord inversions & nearest-note movement", d:"A chord's notes can rotate: C-E-G (root position), E-G-C (1st inversion), G-C-E (2nd). Move between chords by shifting fingers the smallest distance instead of lifting and re-planting the whole hand.", drill:"C to F to Am to G using the closest inversion each time. Play very slow, fingers hovering/sliding — no big hand jumps.", time:"Weeks 3-4", mile:"Loop C-Am-F-G with smooth, minimal movement"},
   {t:"The magic progression I–vi–IV–V", d:"In C: C-Am-F-G. In G: G-Em-C-D. Learn the pattern of sounds, not just C. Search: “4 chords 100 songs piano”.", drill:"Play the loop, then play along to Let It Be, Hallelujah, Perfect, With or Without You.", time:"Weeks 4–6", mile:"Play 3 full songs using only this loop"},
-  {t:"Add the pedal & simple rhythm", d:"Hold the right pedal down for pop ballads so chords ring together. Tap foot on 1 & 3.", drill:"Play C-Am-F-G with pedal, slow. Lift/re-press pedal each new chord so it doesn't blur.", time:"Weeks 4–6", mile:"Ballad loop sounds smooth, not muddy"},
-  {t:"First 3 complete songs by memory", d:"Pick easy ones: Let It Be (Beatles), Hallelujah (Cohen), A Thousand Years. Learn verse+chorus only, then replay.", drill:"Loop one song 10× slowly with YouTube at 0.75× speed. Then play it alone, recorded on phone.", time:"Weeks 5–8", mile:"3 songs, start to finish, no video"},
+  {t:"Seventh chords in real progressions", d:"Add the dreamy 4th note: maj7 (Cmaj7 = C-E-G-B), min7 (Am7 = A-C-E-G), dom7 (G7 = G-B-D-F). Pop, worship, gospel and jazz run on these — the explorer's Fmaj7 and Gadd9 are cousins.", drill:"Swap 7ths into the I-vi-IV-V loop: Cmaj7-Am7-Fmaj7-G7. Five minutes daily; sing the added note so your ear learns it.", time:"Weeks 4-6", mile:"Loop with 7th chords sounds smooth, not clashing"},
+  {t:"Add the pedal & simple rhythm", d:"Hold the right pedal down for pop ballads so chords ring together. Tap foot on 1 & 3. Change pedal just after each new chord lands (legato pedalling) and try half-pedal lifts so nothing blurs.", drill:"Play C-Am-F-G with pedal, slow. Pedal down just after each chord, lift/re-press cleanly; then try half-pedal and listen for clarity.", time:"Weeks 4–6", mile:"Ballad loop sounds smooth, not muddy"},
+  {t:"First 3 complete songs by memory", d:"Pick easy ones: Let It Be (Beatles), Hallelujah (Cohen), A Thousand Years. Learn verse+chorus only, then replay.", drill:"Loop one song 10× slowly with YouTube at 0.75× speed. Then play it alone, recorded on phone. Anchor your memory bass → chords → melody, and replay from memory after 1 day, 3 days, 1 week (spaced recall).", time:"Weeks 5–8", mile:"3 songs, start to finish, no video"},
  ]
 },
 {
- title:"Left-Hand Patterns & Real Songs", when:"Weeks 7–12",
- desc:"Stop block-chord pressing. This is where it starts sounding professional.",
+ title:"Left-Hand Patterns & Real Songs", when:"Weeks 7–14",
+ desc:"Two hands working together, every key on the circle-of-fifths map, and fuller voicings — this is where it starts sounding professional.",
  tasks:[
   {t:"Bass + chord (oom-pah)", d:"Left hand: low root note, then chord higher up, alternating. Pattern: BASS-chord-chord.", drill:"Over C-Am-F-G: low C, chord, chord · low A, chord, chord… 5 min daily.", time:"Week 7–8", mile:"Oom-pah loop without thinking"},
+  {t:"Hand independence & two-hand coordination", d:"Each hand doing its own job at once: LH keeps a steady pattern while RH plays melody or chords — sometimes on different beats. This split attention is the core pro skill.", drill:"LH: oom-pah pattern over C-Am-F-G. RH: add a simple melody on top (e.g. Happy Birthday). Slow until both stick, then speed up.", time:"Weeks 7-8", mile:"Melody in RH over LH pattern, no stopping"},
+  {t:"Slash chords & walking bass", d:"A slash chord puts a different bass note under the chord: C/E, G/B, D/F#. Use it to walk the bass smoothly (C → C/E → F) instead of jumping, and to play songs where the bassline is the hook.", drill:"Over C-Am-F-G, walk the bass C-E-F-E using slash chords. Then follow a real song's bassline by ear and name each slash chord.", time:"Weeks 8-10", mile:"Smooth walking-bass loop with slash chords"},
   {t:"Broken chords / arpeggios", d:"Roll chord notes one by one: C-E-G-E-G instead of all together. The Ed Sheeran / Taylor Swift piano sound.", drill:"C chord arpeggio up-down, then Am, F, G. Gradually speed up with metronome.", time:"Weeks 8–10", mile:"Smooth rolling loop at 90 BPM"},
+  {t:"Rhythm subdivisions: eighths, swing & syncopation", d:"Chords on offbeats, swung eighths (long-short, long-short) and syncopated hits are what make pop, gospel and funk groove. Count subdivisions aloud: '1 and 2 and…'.", drill:"Loop C-Am-F-G playing chords only on the 'and'. Then swing it. Record both — the groove difference should be obvious.", time:"Weeks 9-11", mile:"Offbeat/swung loop locks in with a drum track"},
+  {t:"Circle of fifths — your map of keys", d:"Yes, it's worth knowing — as a map, not theory homework. The 12 keys sit in a circle, each a perfect fifth (7 semitones) above the last: clockwise C-G-D-A-E-B…, counterclockwise C-F-Bb-Eb-Ab… Neighbouring keys are cousins sharing almost the same notes, so nearby transposes are easy and far jumps are hard. It tells you which keys are close, which chords belong together, and which direction to slide a song for a singer.", drill:"Walk the circle on piano: C major scale, then G, then D, noticing one sharp added each hop. Then go counterclockwise C-F-Bb-Eb, sharps dropping away. At the bottom, F# and Gb are the same key with two names. Take any loop and move it one hop clockwise — much easier than halfway round.", time:"Weeks 9-12", mile:"Move any loop one neighbour-hop on the circle without stopping"},
   {t:"Transpose I–vi–IV–V to all 12 keys", d:"Learn the loop shape in G, D, A, E, F, B♭… Use chord charts (letters) — e.g. Ultimate Guitar / Chordify — not staff.", drill:"One new key per day. Play loop in that key, then move a favourite song into it.", time:"Weeks 9–12", mile:"Loop in any key within 30 seconds"},
+  {t:"Chord families in each key", d:"Every major key has a family: I ii iii IV V vi (in C: C Dm Em F G Am). It's the circle-of-fifths neighbourhood in action. Learn the family in C, G, F, D by sound and you can fake ii-V-I and most pop/jazz progressions anywhere.", drill:"Play the family triads in C, then G, then F. Improvise with ii-V-I (Dm-G-C in C) until the 'pulls home' feeling is obvious.", time:"Weeks 10-12", mile:"ii-V-I loop in 3 keys by ear"},
+  {t:"Spread & shell voicings", d:"Split the chord between hands: root (and maybe the 7th) low in the left hand, the rest up high in the right — a 'shell' voicing. Sounds wide and professional in jazz, gospel, worship and funk, and leaves space for a singer or band.", drill:"LH plays roots C-A-F-G low. RH plays the upper chord tones (3rd/5th/7th). Loop I-vi-IV-V slowly, then at tempo.", time:"Weeks 11-12", mile:"Two-hand spread loop sounds full and clean"},
   {t:"Song structure: intro–verse–chorus", d:"Most pop = Intro, Verse, Pre, Chorus, Verse, Chorus, Bridge, Chorus. Learn to loop verses and build choruses louder.", drill:"Take one song apart: write V=circle verse chords, C=chorus chords on paper (letters only).", time:"Weeks 10–12", mile:"Play a song's full structure by memory"},
   {t:"Dynamics & expression", d:"Same chords, played soft = verse, loud + higher = chorus. Use velocity/air by pressing harder and adding octave.", drill:"Play one loop 3 ways: whisper-soft, normal, big chorus. Record all three.", time:"Week 12", mile:"Friend can hear verse vs chorus clearly"},
   {t:"Grow to 10 memorised songs", d:"Mix tempos: 1 ballad, 1 happy pop, 1 emotional slow song. Memory tip: learn chords first, melody second.", drill:"Weekly test: play 3 random songs from your list back-to-back like a mini-concert.", time:"Month 3", mile:"10 songs, no breaks, from memory"},
@@ -352,9 +376,12 @@ const STAGES = [
  desc:"The pro leap: hear a song → play it. Improvise over any loop without written notes.",
  tasks:[
   {t:"Hum it, then find it", d:"Core by-ear method: sing the melody clearly in your head, then hunt one note at a time until mouth matches fingers.", drill:"Daily: pick a nursery/ad tune you know. Find it on piano without any video. 10 min only.", time:"Month 4", mile:"Find a new simple melody in <10 min"},
+  {t:"Interval & chord-quality ear drills", d:"Learn the building-block sounds: major/minor 3rd, perfect 5th, octave. Then tell major vs minor chords apart blind. These tiny sounds are the alphabet of the hear-it-play-it skill.", drill:"Play two notes (or use an ear-training app): sing the interval, then check. Chord drill: 10 random major/minor triads — call the quality before looking.", time:"Month 4", mile:"Identify common intervals & chord quality reliably"},
+  {t:"Harmonize & embellish melodies", d:"Add a harmony note under the melody (usually a 3rd or 6th below) and decorate with neighbour notes and chord tones between melody notes. This turns a bare tune into a finished piano arrangement.", drill:"Play Happy Birthday as RH melody, then add a 3rd below each note. Next round, add one neighbour-note turn per phrase.", time:"Months 4-5", mile:"Melody + harmony version recorded"},
   {t:"Hear the chord underneath", d:"Sing a song's bass/root movement. Most pop bass = chord root. Guess I-vi-IV-V first — you're right surprisingly often.", drill:"Listen to radio/Spotify: pause each chorus, guess its 4 chords, test on piano.", time:"Months 4–5", mile:"Guess 3 of 4 chords in a chorus"},
   {t:"Pentatonic improv (black keys)", d:"Right hand: ONLY black keys. Left hand: C-Am-F-G loop. Black keys always fit over those chords in C minor pentatonic.", drill:"Improvise 3 min daily over the loop. Sing along with what you play. No wrong notes here.", time:"Month 4–5", mile:"3-minute improv you enjoy listening to"},
   {t:"Pentatonic improv in every key", d:"Move the black-key shape up/down by semitones, or use white-key pentatonic: C-D-E-G-A in C major.", drill:"Improv over loops in G, D, F. Use Chordify to get any song's chords in letters.", time:"Months 5–6", mile:"Improv comfortably in 4+ keys"},
+  {t:"Blues & chromatic scales for fills/improv", d:"The blues scale (minor pentatonic plus the 'blue' flat-5) is built for 12-bar improv. The chromatic scale — every semitone — gives the smooth runs between chord tones heard in gospel and pop fills.", drill:"Improvise 3 minutes over a C 12-bar blues with the blues scale. End phrases with a short chromatic run into the next chord tone.", time:"Months 5-6", mile:"Blues improv + chromatic fill without stopping"},
   {t:"Invent bass lines & fills", d:"Between vocal lines, add a little run: walk up the chord notes to the next chord. This fills gaps like a pro.", drill:"Over C-Am-F-G, add a 3-note fill at the end of every 4 bars. Record it.", time:"Month 6", mile:"Add a fill without stopping the loop"},
   {t:"Record & post weekly", d:"Phone recording is your teacher. Post covers on Instagram/TikTok/YouTube — by-ear pianists get discovered this way.", drill:"Every Sunday: record 1 song or 1 improv. Keep a folder — progress will shock you in 3 months.", time:"Ongoing", mile:"12 recordings posted"},
  ]
@@ -365,6 +392,7 @@ const STAGES = [
  tasks:[
   {t:"Expand to 30-song repertoire", d:"Add 2 songs/week. Mix: pop ballads, upbeat pop, worship, classic hits, one Beatles/Elton/Sade-style staple.", drill:"Maintain a setlist doc: Song | Key | Chords | LH pattern. Review shaky ones weekly.", time:"Months 7–10", mile:"30 songs ready to play on demand"},
   {t:"Fake any song from chord charts", d:"Client requests a song? Search its letter-chords (Ultimate Guitar), pick I-vi-IV-V version, play melody by ear on top.", drill:"Ask a friend to name 5 songs. In 15 min each, get chords + melody working. Time yourself.", time:"Months 8–11", mile:"Fake a new song in under 15 minutes"},
+  {t:"Accompaniment patterns library", d:"A toolbox of patterns to swap per song: stride (bass-chord), Alberti (low-high-mid-high), gospel bounce, country bounce, broken-chord ballad. Pros match the pattern to the song's style instantly.", drill:"Play the same C-Am-F-G loop five ways — one pattern per day. Record your favourite two for gigs.", time:"Months 8-10", mile:"Same loop in 5 distinct professional grooves"},
   {t:"Style 1 — Pop ballad piano", d:"Arpeggios + pedal + big choruses. Reference: Adele, Lewis Capaldi, Coldplay ballads.", drill:"Learn 2 songs in this style fully, copying dynamics from the original recording.", time:"Month 9", mile:"Ballad that makes a listener feel it"},
   {t:"Style 2 — Worship / ambient pads", d:"Slow rolling chords, lots of pedal, space between notes. Reference: Hillsong-style intros, movie piano.", drill:"Improvise a 5-min worship loop: Am-F-C-G, arpeggios, swell volume slowly.", time:"Month 10", mile:"5-min loop with no repeated boredom"},
   {t:"Style 3 — Blues / boogie / funk comping", d:"12-bar blues: I-I-I-I-IV-IV-I-I-V-IV-I-V (in C: C-C-C-C-F-F-C-C-G-F-C-G). Short rhythmic chords for energy.", drill:"Loop 12-bar blues, practise stops and short stabs on the beat with a drum track on YouTube.", time:"Months 10–12", mile:"12-bar blues loop tight with drums"},
@@ -379,6 +407,8 @@ const STAGES = [
   {t:"50–100 song setlist (2–3 hours)", d:"Enough for a full gig/event with no repeats. Categorise: ceremony, dinner, party, requests.", drill:"Build setlists for 3 occasions: wedding, restaurant, party. Test each once live for friends.", time:"Year 2", mile:"3 full setlists ready to perform"},
   {t:"Improvise a 20-minute set", d:"One chord loop, endless variation: rhythm, octave, arpeggio, melody invention. The skill behind lounge/event work.", drill:"Timer improv sessions weekly: 20 min, record, note best 2 minutes to reuse as intros.", time:"Year 2", mile:"20-min improv people can listen to"},
   {t:"Accompany a singer & adjust on stage", d:"Follow a vocalist, watch their hand cue, transpose mid-song if they struggle, extend/shorten endings.", drill:"Play with a singer (or vocal track) weekly. Practise ending on their cue, not the recording's.", time:"Year 2", mile:"Recover gracefully from a wrong cue"},
+  {t:"Perform under pressure & recover from mistakes", d:"Mistakes are certain; stopping is optional. Pros keep the beat, simplify to bass + root, and re-enter at the next phrase. Stage nerves shrink with mock performances, not practice alone.", drill:"Weekly mini-concert: play 3 songs for a person or camera — no restarts allowed. Note where you froze; that's next week's drill.", time:"Year 2", mile:"Finish a full mini-set despite mistakes"},
+  {t:"Music tech basics for gigs", d:"Your keyboard's professional buttons: transpose (shift the whole key), split (bass left / chords right), layer, metronome click, backing tracks. Set each up at home so gig day is boringly easy.", drill:"Transpose a known song up/down with the button, set a split, then play along with a click and a backing track.", time:"Year 2", mile:"Transpose, split and click set up fluently"},
   {t:"Build your public portfolio", d:"YouTube/Instagram covers, a demo reel (3 best songs), testimonials. This is your CV without exams.", drill:"Post 2 covers/month. Pin your best 3. Note which style gets most bookings/messages.", time:"Ongoing", mile:"Demo reel + regular posts live"},
   {t:"Gig craft: gear, pricing, reliability", d:"Transportable keyboard/gear list, setlist planning, contracts/deposits basics, backup plan. Pros get rebooked for reliability.", drill:"Do 3 low-pressure gigs (friends, cafes, church/community) before charging full rates.", time:"Year 2+", mile:"First paid booking completed"},
  ]
@@ -402,51 +432,70 @@ const STAGE_REFS=[
  [VR("Wedding & church pianist skills \u2014 requests, styles, medleys","wedding pianist skills requests styles medleys piano"),LK('tool',"Ultimate Guitar \u2014 song chord charts","https://www.ultimateguitar.com/")],
  [VR("Professional by-ear pianist \u2014 gigging, setlists, requests","professional pianist by ear gigging setlists requests"),LK('practice',"Piano Marvel \u2014 guided practice and repertoire","https://www.pianomarvel.com/")]
 ];
+/* Keyed by task slug: to add a task, append one "slug":[...] entry here (slug = slugified task title). */
 const TASK_REFS={
-1:[VR("Piano posture & hand position \u2014 beginner tutorial","piano posture hand position beginners tutorial"),VR("How to sit at the piano correctly","how to sit at piano correct posture")],
-2:[VR("Find C and F on the piano (2 & 3 black-key groups)","find C F piano black key groups beginners"),VR("Piano keyboard layout for beginners","piano keyboard layout beginners white black keys")],
-3:[VR("Learn note names on the piano keyboard","learn piano note names beginners"),LK('guide',"Music Theory for Musicians \u2014 lessons","https://www.musictheory.net/lessons")],
-4:[VR("Happy Birthday \u2014 easy piano tutorial (falling notes)","happy birthday easy piano tutorial falling notes"),VR("Mary Had a Little Lamb \u2014 easy piano tutorial","mary had a little lamb piano tutorial easy")],
-5:[VR("How to practise with a metronome for beginners","how to use metronome piano beginners"),LK('tool',"Free online metronome","https://www.flutetunes.com/metronome/")],
-6:[VR("C G F D piano chords for beginners (with diagrams)","beginner piano chords C G F D"),VR("Major chord shapes on piano explained visually","major chords piano shapes finger position")],
-7:[VR("Am Dm Em piano chords for beginners","Am Dm Em piano chords beginners"),VR("Major vs minor chords on piano","major vs minor chords piano explained")],
-8:[VR("Piano chord-change exercises for beginners","piano chord changes exercise beginners"),VR("How to play chord changes faster on piano","play piano chord changes faster tips")],
-9:[VR("4 chords, 100 songs \u2014 piano progression explained","4 chords 100 songs piano I vi IV V"),VR("Let It Be \u2014 easy piano tutorial with chords","let it be easy piano tutorial chords")],
-10:[VR("How to use the piano pedal correctly (damper pedal)","how to use piano damper pedal beginners"),VR("Piano pedalling for pop ballads tutorial","piano pedal pop ballad tutorial")],
-11:[VR("Hallelujah \u2014 easy piano tutorial","hallelujah easy piano tutorial"),VR("A Thousand Years \u2014 easy piano tutorial","a thousand years piano tutorial easy")],
-12:[VR("Left-hand patterns \u2014 bass and chord (oom-pah)","piano left hand bass chord pattern beginners"),VR("Oom-pah piano accompaniment tutorial","oom pah piano accompaniment tutorial")],
-13:[VR("Piano arpeggios for beginners \u2014 broken chords","piano arpeggios beginners broken chords"),VR("Rolling chords piano tutorial for pop songs","rolling chords piano tutorial")],
-14:[VR("I\u2013vi\u2013IV\u2013V progression in every key on piano","I vi IV V progression every key piano"),LK('tool',"Chordify \u2014 find any song's chords","https://chordify.net/")],
-15:[VR("Pop song structure explained for pianists","pop song structure verse chorus bridge piano"),VR("How to learn a song by sections on piano","learn piano song by sections verse chorus")],
-16:[VR("Dynamics in piano playing \u2014 loud vs soft expression","piano dynamics expression beginners"),VR("Make piano verses quiet and choruses big","piano verse chorus dynamics tutorial")],
-17:[VR("Easy piano songs everyone should know","easy piano songs beginners list"),LK('practice',"Flowkey \u2014 learn real songs step by step","https://www.flowkey.com/")],
-18:[VR("Learn piano by ear \u2014 find melodies without sheet music","learn piano by ear find melody beginners"),VR("Play-by-ear piano exercises for beginners","play by ear piano exercises beginners")],
-19:[VR("Ear training: hear chord progressions by ear","ear training hear chord progressions piano"),LK('guide',"Music Theory for Musicians \u2014 lessons & exercises","https://www.musictheory.net/lessons")],
-20:[VR("Black-key pentatonic improvisation for beginners","black keys piano improvisation beginners pentatonic"),VR("Improvise on piano with only the black keys","improvise piano black keys only tutorial")],
-21:[VR("Pentatonic scale on piano \u2014 patterns in all keys","pentatonic scale piano all keys"),LK('tool',"Chordify \u2014 practice improv over any song","https://chordify.net/")],
-22:[VR("Piano fills and runs between chords","piano fills runs between chords tutorial"),VR("Left-hand bass-line patterns on piano","piano left hand bass line patterns")],
-23:[VR("How to record piano covers with your phone","record piano covers phone tips"),LK('practice',"Hoffman Academy \u2014 guided piano lessons","https://www.hoffmanacademy.com/")],
-24:[VR("30 songs to learn \u2014 beginner piano repertoire","30 easy piano songs beginners repertoire"),LK('practice',"Skoove \u2014 structured song lessons","https://www.skoove.com/en/")],
-25:[VR("Play any song by ear from chord charts","fake piano songs chord charts by ear"),LK('tool',"Ultimate Guitar \u2014 song chord charts","https://www.ultimateguitar.com/")],
-26:[VR("Pop ballad piano style \u2014 arpeggios & big choruses","pop ballad piano tutorial arpeggios"),VR("Adele-style piano ballad tutorial (easy)","adele style piano ballad tutorial easy")],
-27:[VR("Worship piano tutorial \u2014 pads and rolling chords","worship piano tutorial pads rolling chords"),VR("Ambient worship piano improvisation loop","ambient worship piano improvisation loop")],
-28:[VR("12-bar blues piano for beginners","12 bar blues piano beginners tutorial"),VR("Funk piano comping patterns for beginners","funk piano comping patterns beginners")],
-29:[VR("Piano medley transitions \u2014 songs with the same progression","piano medley transitions same chord progression"),VR("Chain songs together on piano smoothly","chain piano songs medley tutorial")],
-30:[VR("Transpose piano songs to any key by ear","transpose piano any key by ear tutorial"),VR("Learn songs by ear on piano \u2014 full method","learn piano songs by ear full method")],
-31:[VR("Wedding pianist setlist ideas \u2014 ceremony, dinner, party","wedding pianist setlist ideas"),VR("How to build a gig setlist as a pianist","build piano gig setlist")],
-32:[VR("Long piano improvisation over one chord loop","piano improvisation 20 minutes chord loop"),VR("Keep piano improvisation interesting \u2014 variations","make piano improvisation interesting variations")],
-33:[VR("How to accompany a singer on piano","accompany singer piano tips"),VR("Piano accompanist tips \u2014 follow cues & transpose","piano accompanist tips transpose singer")],
-34:[VR("Piano cover videos \u2014 make them sound professional","piano cover tutorial pro sound recording"),LK('practice',"Piano Marvel \u2014 guided practice & repertoire","https://www.pianomarvel.com/")],
-35:[VR("Event pianist \u2014 gear, pricing and bookings","event pianist gear pricing bookings tips"),VR("Your first paid piano gig \u2014 what to prepare","first paid piano gig preparation")]
-};
+"set-up-posture-bench":[VR("Piano posture & hand position — beginner tutorial","piano posture hand position beginners tutorial"),VR("How to sit at the piano correctly","how to sit at piano correct posture")],
+"finger-numbers-hand-frame":[VR("Piano finger numbers & hand position for beginners","piano finger numbers hand position beginners"),VR("Correct piano hand position - curved fingers tutorial","correct piano hand position curved fingers tutorial")],
+"learn-the-black-key-groups-2-3":[VR("Find C and F on the piano (2 & 3 black-key groups)","find C F piano black key groups beginners"),VR("Piano keyboard layout for beginners","piano keyboard layout beginners white black keys")],
+"know-note-names-a-g-on-white-keys":[VR("Learn note names on the piano keyboard","learn piano note names beginners"),LK("guide","Music Theory for Musicians — lessons","https://www.musictheory.net/lessons")],
+"five-finger-patterns-relaxed-touch":[VR("Five-finger pattern piano exercise for beginners","five finger pattern piano beginners exercise"),VR("Piano warm-ups - legato vs staccato touch","piano warm up legato staccato touch beginners")],
+"play-your-first-melodies-by-ear":[VR("Happy Birthday — easy piano tutorial (falling notes)","happy birthday easy piano tutorial falling notes"),VR("Mary Had a Little Lamb — easy piano tutorial","mary had a little lamb piano tutorial easy")],
+"feel-rhythm-with-a-metronome":[VR("How to practise with a metronome for beginners","how to use metronome piano beginners"),LK("tool","Free online metronome","https://www.flutetunes.com/metronome/")],
+"build-your-daily-warm-up-routine":[VR("Daily piano warm-up routine for beginners","piano daily warm up routine beginners"),VR("5-minute piano practice routine for beginners","5 minute piano practice routine beginners")],
+"c-major-scale-one-octave":[VR("C major piano scale fingering for beginners","C major piano scale fingering beginners"),VR("One-octave C major scale both hands tutorial","one octave C major scale piano both hands")],
+"major-scale-shapes-in-friendly-keys":[VR("Major piano scales - G D F A fingering","major scales piano G D F A fingering"),VR("Play scales in all keys without sheet music (hand shapes)","piano major scales all keys hand shapes")],
+"major-chords-c-g-f-d":[VR("C G F D piano chords for beginners (with diagrams)","beginner piano chords C G F D"),VR("Major chord shapes on piano explained visually","major chords piano shapes finger position")],
+"minor-chords-am-dm-em":[VR("Am Dm Em piano chords for beginners","Am Dm Em piano chords beginners"),VR("Major vs minor chords on piano","major vs minor chords piano explained")],
+"clean-fast-chord-changes":[VR("Piano chord-change exercises for beginners","piano chord changes exercise beginners"),VR("How to play chord changes faster on piano","play piano chord changes faster tips")],
+"chord-inversions-nearest-note-movement":[VR("Chord inversions on piano for beginners","chord inversions piano beginners tutorial"),VR("Smoothest piano chord changes - nearest notes","smooth piano chord changes inversions tutorial")],
+"the-magic-progression-i-vi-iv-v":[VR("4 chords, 100 songs — piano progression explained","4 chords 100 songs piano I vi IV V"),VR("Let It Be — easy piano tutorial with chords","let it be easy piano tutorial chords")],
+"seventh-chords-in-real-progressions":[VR("Seventh chords piano for beginners (maj7 min7 dom7)","seventh chords piano beginners maj7 min7 dom7"),VR("Use 7th chords in pop piano progressions","use seventh chords pop piano progressions tutorial")],
+"add-the-pedal-simple-rhythm":[VR("How to use the piano pedal correctly (damper pedal)","how to use piano damper pedal beginners"),VR("Piano pedalling for pop ballads tutorial","piano pedal pop ballad tutorial")],
+"first-3-complete-songs-by-memory":[VR("Hallelujah — easy piano tutorial","hallelujah easy piano tutorial"),VR("A Thousand Years — easy piano tutorial","a thousand years piano tutorial easy")],
+"bass-chord-oom-pah":[VR("Left-hand patterns — bass and chord (oom-pah)","piano left hand bass chord pattern beginners"),VR("Oom-pah piano accompaniment tutorial","oom pah piano accompaniment tutorial")],
+"hand-independence-two-hand-coordination":[VR("Piano hand independence exercises for beginners","piano hand independence exercises beginners"),VR("Both-hands-together coordination drills piano","piano both hands together coordination drills")],
+"slash-chords-walking-bass":[VR("Slash chords on piano - smooth bass lines","slash chords piano tutorial walking bass"),VR("Walking bassline piano with slash chords","piano walking bass slash chords tutorial")],
+"broken-chords-arpeggios":[VR("Piano arpeggios for beginners — broken chords","piano arpeggios beginners broken chords"),VR("Rolling chords piano tutorial for pop songs","rolling chords piano tutorial")],
+"rhythm-subdivisions-eighths-swing-syncopation":[VR("Swing eighth notes on piano - groove tutorial","swing eighth notes piano tutorial groove"),VR("Syncopation & offbeat chords piano exercises","syncopation offbeat piano comping exercises")],
+"circle-of-fifths-your-map-of-keys":[VR("Circle of fifths explained for piano beginners","circle of fifths piano explained beginners"),VR("How to use the circle of fifths to transpose on piano","how to use circle of fifths transpose piano")],
+"transpose-i-vi-iv-v-to-all-12-keys":[VR("I–vi–IV–V progression in every key on piano","I vi IV V progression every key piano"),LK("tool","Chordify — find any song's chords","https://chordify.net/")],
+"chord-families-in-each-key":[VR("Chord families in a key - diatonic triads piano","chord families key piano diatonic triads"),VR("ii-V-I progression on piano for beginners","ii V I progression piano beginners tutorial")],
+"spread-shell-voicings":[VR("Shell voicings on piano (jazz/gospel)","shell voicings piano jazz gospel tutorial"),VR("Two-hand spread chords piano voicing tutorial","spread chords two hands piano voicing tutorial")],
+"song-structure-intro-verse-chorus":[VR("Pop song structure explained for pianists","pop song structure verse chorus bridge piano"),VR("How to learn a song by sections on piano","learn piano song by sections verse chorus")],
+"dynamics-expression":[VR("Dynamics in piano playing — loud vs soft expression","piano dynamics expression beginners"),VR("Make piano verses quiet and choruses big","piano verse chorus dynamics tutorial")],
+"grow-to-10-memorised-songs":[VR("Easy piano songs everyone should know","easy piano songs beginners list"),LK("practice","Flowkey — learn real songs step by step","https://www.flowkey.com/")],
+"hum-it-then-find-it":[VR("Learn piano by ear — find melodies without sheet music","learn piano by ear find melody beginners"),VR("Play-by-ear piano exercises for beginners","play by ear piano exercises beginners")],
+"interval-chord-quality-ear-drills":[VR("Interval ear training exercises for piano","interval ear training piano exercises"),VR("Recognize major vs minor chords by ear","recognize major minor chords by ear training")],
+"harmonize-embellish-melodies":[VR("Harmonize a melody on piano with thirds","harmonize melody piano thirds tutorial"),VR("Embellish piano melodies with neighbour notes","embellish piano melody neighbour notes tutorial")],
+"hear-the-chord-underneath":[VR("Ear training: hear chord progressions by ear","ear training hear chord progressions piano"),LK("guide","Music Theory for Musicians — lessons & exercises","https://www.musictheory.net/lessons")],
+"pentatonic-improv-black-keys":[VR("Black-key pentatonic improvisation for beginners","black keys piano improvisation beginners pentatonic"),VR("Improvise on piano with only the black keys","improvise piano black keys only tutorial")],
+"pentatonic-improv-in-every-key":[VR("Pentatonic scale on piano — patterns in all keys","pentatonic scale piano all keys"),LK("tool","Chordify — practice improv over any song","https://chordify.net/")],
+"blues-chromatic-scales-for-fills-improv":[VR("Blues scale piano improvisation tutorial","blues scale piano improvisation tutorial"),VR("Chromatic fills & gospel runs on piano","chromatic scale fills piano gospel runs tutorial")],
+"invent-bass-lines-fills":[VR("Piano fills and runs between chords","piano fills runs between chords tutorial"),VR("Left-hand bass-line patterns on piano","piano left hand bass line patterns")],
+"record-post-weekly":[VR("How to record piano covers with your phone","record piano covers phone tips"),LK("practice","Hoffman Academy — guided piano lessons","https://www.hoffmanacademy.com/")],
+"expand-to-30-song-repertoire":[VR("30 songs to learn — beginner piano repertoire","30 easy piano songs beginners repertoire"),LK("practice","Skoove — structured song lessons","https://www.skoove.com/en/")],
+"fake-any-song-from-chord-charts":[VR("Play any song by ear from chord charts","fake piano songs chord charts by ear"),LK("tool","Ultimate Guitar — song chord charts","https://www.ultimateguitar.com/")],
+"accompaniment-patterns-library":[VR("Alberti bass & stride piano patterns tutorial","alberti bass stride piano patterns tutorial"),VR("Gospel bounce piano accompaniment pattern","gospel bounce piano accompaniment pattern tutorial")],
+"style-1-pop-ballad-piano":[VR("Pop ballad piano style — arpeggios & big choruses","pop ballad piano tutorial arpeggios"),VR("Adele-style piano ballad tutorial (easy)","adele style piano ballad tutorial easy")],
+"style-2-worship-ambient-pads":[VR("Worship piano tutorial — pads and rolling chords","worship piano tutorial pads rolling chords"),VR("Ambient worship piano improvisation loop","ambient worship piano improvisation loop")],
+"style-3-blues-boogie-funk-comping":[VR("12-bar blues piano for beginners","12 bar blues piano beginners tutorial"),VR("Funk piano comping patterns for beginners","funk piano comping patterns beginners")],
+"medleys-smooth-transitions":[VR("Piano medley transitions — songs with the same progression","piano medley transitions same chord progression"),VR("Chain songs together on piano smoothly","chain piano songs medley tutorial")],
+"play-any-heard-song-any-key-in-minutes":[VR("Transpose piano songs to any key by ear","transpose piano any key by ear tutorial"),VR("Learn songs by ear on piano — full method","learn piano songs by ear full method")],
+"50-100-song-setlist-2-3-hours":[VR("Wedding pianist setlist ideas — ceremony, dinner, party","wedding pianist setlist ideas"),VR("How to build a gig setlist as a pianist","build piano gig setlist")],
+"improvise-a-20-minute-set":[VR("Long piano improvisation over one chord loop","piano improvisation 20 minutes chord loop"),VR("Keep piano improvisation interesting — variations","make piano improvisation interesting variations")],
+"accompany-a-singer-adjust-on-stage":[VR("How to accompany a singer on piano","accompany singer piano tips"),VR("Piano accompanist tips — follow cues & transpose","piano accompanist tips transpose singer")],
+"perform-under-pressure-recover-from-mistakes":[VR("Recover from mistakes while performing piano","recover mistakes piano performance tips"),VR("Overcome performance anxiety as a pianist","overcome performance anxiety piano playing tips")],
+"music-tech-basics-for-gigs":[VR("Piano keyboard transpose split layer for gigs","piano keyboard transpose split layer gig setup"),VR("Play piano with backing tracks & click live","play piano backing track click metronome live")],
+"build-your-public-portfolio":[VR("Piano cover videos — make them sound professional","piano cover tutorial pro sound recording"),LK("practice","Piano Marvel — guided practice & repertoire","https://www.pianomarvel.com/")],
+"gig-craft-gear-pricing-reliability":[VR("Event pianist — gear, pricing and bookings","event pianist gear pricing bookings tips"),VR("Your first paid piano gig — what to prepare","first paid piano gig preparation")],
+}
 /* Stable slug IDs + one-time merge of the authoring tables into the data objects.
    Rendering/state below only ever use stage.id / task.id / .refs. Legacy positional
-   IDs from earlier saves (t1..t35, sr-0.., tr-t1..) are migrated by current order. */
-let __ord=0;
+   IDs from earlier saves (legacy t1..t35, sr-0.., tr-t1..) are migrated via LEGACY_ORDER below. */
 STAGES.forEach((stage,si)=>{
  stage.id=slugify(stage.title);
  stage.refs=stage.refs||STAGE_REFS[si]||[];
- stage.tasks.forEach(task=>{task.id=slugify(task.t);__ord++;task.refs=task.r||TASK_REFS[__ord]||[];});
+ stage.tasks.forEach(task=>{task.id=slugify(task.t);task.refs=task.r||TASK_REFS[task.id]||[];});
 });
 const ORDERED_TASKS=STAGES.flatMap(s=>s.tasks);
 const TASK_IDS=new Set(ORDERED_TASKS.map(t=>t.id));
@@ -456,15 +505,17 @@ function loadIdSet(key,mapper){
  const arr=Array.isArray(raw)?raw.filter(v=>typeof v==='string') : [];
  return new Set(arr.map(mapper).filter(Boolean));
 }
+const LEGACY_ORDER=["set-up-posture-bench","learn-the-black-key-groups-2-3","know-note-names-a-g-on-white-keys","play-your-first-melodies-by-ear","feel-rhythm-with-a-metronome","major-chords-c-g-f-d","minor-chords-am-dm-em","clean-fast-chord-changes","the-magic-progression-i-vi-iv-v","add-the-pedal-simple-rhythm","first-3-complete-songs-by-memory","bass-chord-oom-pah","broken-chords-arpeggios","transpose-i-vi-iv-v-to-all-12-keys","song-structure-intro-verse-chorus","dynamics-expression","grow-to-10-memorised-songs","hum-it-then-find-it","hear-the-chord-underneath","pentatonic-improv-black-keys","pentatonic-improv-in-every-key","invent-bass-lines-fills","record-post-weekly","expand-to-30-song-repertoire","fake-any-song-from-chord-charts","style-1-pop-ballad-piano","style-2-worship-ambient-pads","style-3-blues-boogie-funk-comping","medleys-smooth-transitions","play-any-heard-song-any-key-in-minutes","50-100-song-setlist-2-3-hours","improvise-a-20-minute-set","accompany-a-singer-adjust-on-stage","build-your-public-portfolio","gig-craft-gear-pricing-reliability"];
+const LEGACY_STAGE_ORDER=["set-up-find-your-way-around","chords-your-new-alphabet","left-hand-patterns-real-songs","play-by-ear-improvise","repertoire-styles-playing-requests","professional-level"];
 let done=loadIdSet(LS.done,id=>{
  const m=id.match(/^t(\d+)$/);
- if(m){const t=ORDERED_TASKS[+m[1]-1];return t?t.id:null;}
+ if(m){return LEGACY_ORDER[+m[1]-1]||null;}
  return TASK_IDS.has(id)?id:null;
 });
 function saveDone(){store.set(LS.done,[...done].filter(id=>TASK_IDS.has(id)));}
 let openRefs=loadIdSet(LS.open,id=>{
- const tm=id.match(/^tr-t(\d+)$/); if(tm){const t=ORDERED_TASKS[+tm[1]-1];return t?`tr-${t.id}`:null;}
- const sm=id.match(/^sr-(\d+)$/); if(sm){const s=STAGES[+sm[1]-1];return s?`sr-${s.id}`:null;}
+ const tm=id.match(/^tr-t(\d+)$/); if(tm){const s=LEGACY_ORDER[+tm[1]-1];return s?`tr-${s}`:null;}
+ const sm=id.match(/^sr-(\d+)$/); if(sm){const s=LEGACY_STAGE_ORDER[+sm[1]-1];return s&&STAGES.some(st=>st.id===s)?`sr-${s}`:null;}
  return PANEL_IDS.has(id)?id:null;
 });
 function saveOpen(){store.set(LS.open,[...openRefs].filter(id=>PANEL_IDS.has(id)));}
@@ -477,6 +528,8 @@ function fillPanel(panel){
  panel.dataset.filled='1';
 }
 
+const PITCH_CLASSES={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const pitchClass=name=>{const m=/^([A-G])(#|b)?$/.exec(String(name));return m?(PITCH_CLASSES[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12)%12:-1;};
 const CHORDS = {
  C:{notes:["C","E","G"],use:"I in C · Start here"},
  G:{notes:["G","B","D"],use:"V in C · I in G"},
@@ -489,7 +542,13 @@ const CHORDS = {
  E:{notes:["E","G#","B"],use:"V in A · I in E"},
  Bm:{notes:["B","D","F#"],use:"vi in D"},
  Fmaj7:{notes:["F","A","C","E"],use:"Dreamy F — add E",fingers:"1 – 2 – 3 – 5"},
- Gadd9:{notes:["G","B","D","A"],use:"Rich G — add A on top",fingers:"1 – 3 – 4 – 5"}
+ Gadd9:{notes:["G","B","D","A"],use:"Rich G — add A on top",fingers:"1 – 3 – 4 – 5"},
+ Bb:{notes:["Bb","D","F"],use:"IV in F · flat-side favourite",fingers:"1 – 3 – 5"},
+ Eb:{notes:["Eb","G","Bb"],use:"I in Eb · flat neighbour",fingers:"1 – 3 – 5"},
+ Cmaj7:{notes:["C","E","G","B"],use:"Dreamy C — add B",fingers:"1 – 3 – 4 – 5 (wide!)"},
+ Am7:{notes:["A","C","E","G"],use:"Soft Am — stacked thirds",fingers:"1 – 3 – 4 – 5"},
+ G7:{notes:["G","B","D","F"],use:"Bluesy dominant — resolves home",fingers:"1 – 2 – 4 – 5"},
+ Dm7:{notes:["D","F","A","C"],use:"ii7 in C — pulls to G7",fingers:"1 – 3 – 4 – 5"}
 };
 
 /* done / openRefs state is loaded (with legacy migration) above, before rendering. */
@@ -678,6 +737,7 @@ syncThemeBtn();
    reverb and compression give a piano-like tone with no audio samples. ---------- */
 let audioCtx=null, masterGain=null, reverbSend=null, noiseBuffer=null;
 const activeNotes=new Map(), pointerNotes=new Map();
+const keyboardNotes=new Set(), suppressClick=new Set();
 const midiFreq=m=>440*Math.pow(2,(m-69)/12);
 function makeImpulseResponse(ctx,duration,decay){
   const rate=ctx.sampleRate, len=Math.max(1,Math.floor(rate*duration)), buf=ctx.createBuffer(2,len,rate);
@@ -694,14 +754,15 @@ function ensureAudio(){
   try{
     if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC();}
     if(audioCtx&&!masterGain){
-      masterGain=audioCtx.createGain(); masterGain.gain.value=.9;
+      const mg=audioCtx.createGain(); mg.gain.value=.9;
       const comp=audioCtx.createDynamicsCompressor();
       comp.threshold.value=-18; comp.knee.value=18; comp.ratio.value=4; comp.attack.value=.003; comp.release.value=.24;
-      masterGain.connect(comp); comp.connect(audioCtx.destination);
+      mg.connect(comp); comp.connect(audioCtx.destination); masterGain=mg;
       try{
         reverbSend=audioCtx.createGain(); reverbSend.gain.value=.16;
-        const verb=audioCtx.createConvolver(); verb.buffer=makeImpulseResponse(audioCtx,1.8,2.4);
+        const verb=audioCtx.createConvolver();
         reverbSend.connect(verb); verb.connect(masterGain);
+        setTimeout(()=>{try{verb.buffer=makeImpulseResponse(audioCtx,1.4,2.2);}catch(e){}},0); /* generate off the first-click path */
       }catch(e){reverbSend=null;}
     }
     if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{});
@@ -719,6 +780,7 @@ function releasePianoNote(midi,voice){
   if(activeNotes.get(midi)===v)activeNotes.delete(midi);
   stopVoice(v,.09);
 }
+const PARTIALS=[[1,1,1],[2,.52,.62],[3,.25,.42],[4,.12,.29],[5,.06,.2],[6,.03,.14]];
 function noteOn(midi,opts){
   const o=Object.assign({velocity:.72,delay:0},opts||{});
   const ctx=ensureAudio(); if(!ctx||!masterGain)return null;
@@ -730,7 +792,7 @@ function noteOn(midi,opts){
   filter.connect(out); out.connect(masterGain); if(reverbSend)out.connect(reverbSend);
   const voice={gain:out,nodes:[],stopped:false}; activeNotes.set(midi,voice);
   const baseDur=midi<57?3:midi<69?2.4:1.7;
-  [[1,1,1],[2,.52,.62],[3,.25,.42],[4,.12,.29],[5,.06,.2],[6,.03,.14]].forEach(([n,amp,decayScale])=>{
+  PARTIALS.forEach(([n,amp,decayScale])=>{
     const osc=ctx.createOscillator(), g=ctx.createGain(), dur=baseDur*decayScale;
     osc.type='sine'; osc.frequency.value=freq*n*(1+.00008*n*n);
     g.gain.setValueAtTime(0,t0);
@@ -739,6 +801,7 @@ function noteOn(midi,opts){
     osc.connect(g); g.connect(filter);
     osc.start(t0); osc.stop(t0+dur+.08); voice.nodes.push(osc);
   });
+  try{const leadOsc=voice.nodes[0]; if(leadOsc)leadOsc.onended=()=>{if(activeNotes.get(midi)===voice)activeNotes.delete(midi);};}catch(e){}
   try{ /* short hammer thump */
     const src=ctx.createBufferSource(); src.buffer=getNoiseBuffer(ctx);
     const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=Math.min(4200,Math.max(350,freq*2)); bp.Q.value=.8;
@@ -762,7 +825,7 @@ const pianoEl=document.getElementById('piano'), chipsEl=document.getElementById(
 const keyEls=[], chipEls=[];
 {
   const frag=document.createDocumentFragment();
-  const blacks=[];
+  /* black keys are appended in chromatic DOM order below */
   let whiteCount=0;
   for(let midi=48;midi<=71;midi++){ /* C3..B4 */
     const name=NOTES[midi%12], octave=Math.floor(midi/12)-1, isBlack=name.includes('#');
@@ -772,17 +835,18 @@ const keyEls=[], chipEls=[];
     btn.dataset.note=name; btn.dataset.midi=String(midi);
     btn.setAttribute('aria-label',`Play ${name}${octave}`);
     btn.textContent=name;
-    if(isBlack){ btn.style.left=`${(whiteCount/14*100)-2.1}%`; blacks.push(btn); }
-    else { frag.appendChild(btn); whiteCount++; }
+    if(isBlack){ btn.style.left=`${(whiteCount/14*100)-2.1}%`; }
+    else { whiteCount++; }
+    frag.appendChild(btn); /* chromatic DOM order = tab order; black keys are absolutely positioned */
     keyEls.push(btn);
   }
-  blacks.forEach(b=>frag.appendChild(b));
   pianoEl.appendChild(frag);
 }
+const keyElByMidi=midi=>keyEls[midi-48];
+function setKeyPressed(midi,on){const k=keyElByMidi(midi);if(k)k.classList.toggle('pressed',on);}
 function releasePointerNote(e){
   const midi=pointerNotes.get(e.pointerId); if(midi===undefined)return;
-  pointerNotes.delete(e.pointerId); releasePianoNote(midi);
-  const k=pianoEl.querySelector(`button[data-midi="${midi}"]`); if(k)k.classList.remove('pressed');
+  pointerNotes.delete(e.pointerId); releasePianoNote(midi); setKeyPressed(midi,false);
 }
 pianoEl.addEventListener('pointerdown',e=>{
   const k=e.target.closest?e.target.closest('button[data-midi]'):null; if(!k)return;
@@ -790,35 +854,71 @@ pianoEl.addEventListener('pointerdown',e=>{
   pointerNotes.set(e.pointerId,midi); k.classList.add('pressed');
   noteOn(midi,{velocity:.78});
 });
+pianoEl.addEventListener('pointermove',e=>{
+  const current=pointerNotes.get(e.pointerId); if(current===undefined)return;
+  const el=document.elementFromPoint(e.clientX,e.clientY);
+  const k=el&&el.closest?el.closest('button[data-midi]'):null; if(!k||!pianoEl.contains(k))return;
+  const midi=+k.dataset.midi; if(midi===current)return;
+  releasePianoNote(current); setKeyPressed(current,false);
+  pointerNotes.set(e.pointerId,midi); setKeyPressed(midi,true);
+  noteOn(midi,{velocity:.72});
+});
 pianoEl.addEventListener('pointerup',releasePointerNote);
 pianoEl.addEventListener('pointercancel',releasePointerNote);
+pianoEl.addEventListener('lostpointercapture',releasePointerNote);
 window.addEventListener('pointerup',releasePointerNote);
 window.addEventListener('pointercancel',releasePointerNote);
+window.addEventListener('blur',()=>{
+  pointerNotes.forEach(midi=>{releasePianoNote(midi);setKeyPressed(midi,false);});
+  pointerNotes.clear();
+  keyboardNotes.forEach(midi=>{releasePianoNote(midi);setKeyPressed(midi,false);});
+  keyboardNotes.clear();
+});
+pianoEl.addEventListener('keydown',e=>{
+  if(e.repeat||(e.key!==' '&&e.key!=='Enter'))return;
+  const k=e.target.closest?e.target.closest('button[data-midi]'):null; if(!k)return;
+  e.preventDefault();
+  const midi=+k.dataset.midi; if(keyboardNotes.has(midi))return;
+  keyboardNotes.add(midi); setKeyPressed(midi,true); noteOn(midi,{velocity:.78});
+});
+pianoEl.addEventListener('keyup',e=>{
+  if(e.key!==' '&&e.key!=='Enter')return;
+  const k=e.target.closest?e.target.closest('button[data-midi]'):null; if(!k)return;
+  const midi=+k.dataset.midi; if(!keyboardNotes.has(midi))return;
+  e.preventDefault();
+  keyboardNotes.delete(midi); releasePianoNote(midi); setKeyPressed(midi,false);
+  suppressClick.add(midi); setTimeout(()=>suppressClick.delete(midi),600);
+});
 pianoEl.addEventListener('click',e=>{
-  if(e.detail!==0)return; /* pointer presses already sounded on pointerdown; this is keyboard activation */
+  if(e.detail!==0)return; /* pointer presses already sounded on pointerdown; keyboard hold handled above; this is assistive-tech activation */
   const k=e.target.closest?e.target.closest('button[data-midi]'):null; if(!k)return;
   const midi=+k.dataset.midi;
+  if(suppressClick.has(midi)){suppressClick.delete(midi);return;}
   k.classList.add('pressed'); playPianoNote(midi,{velocity:.78,holdDur:1.5});
   setTimeout(()=>k.classList.remove('pressed'),180);
 });
 function showChord(name){
   const ch=CHORDS[name]; if(!ch) return;
   chipEls.forEach(c=>c.classList.toggle('active',c.dataset.chord===name));
-  keyEls.forEach(k=>k.classList.toggle('hit',ch.notes.includes(k.dataset.note)));
-  const fingers=ch.fingers||(ch.notes.length===3?"1 – 3 – 5 (thumb, middle, pinky)":"1 – 3 – 5 + add top note with 2 or 4");
-  infoEl.innerHTML=`<span class="pill"><b>${esc(name)}</b> = ${ch.notes.map(esc).join(" · ")}</span><span class="pill">Fingers: ${esc(fingers)}</span><span class="pill">${esc(ch.use)}</span>`;
+  const pcs=new Set(ch.notes.map(pitchClass)), played=new Set(chordMidis(name));
+  keyEls.forEach(k=>{const m=+k.dataset.midi;const isPlayed=played.has(m);k.classList.toggle('hit',isPlayed);k.classList.toggle('hit-soft',!isPlayed&&pcs.has(m%12));});
+  const fingers=ch.fingers||(ch.notes.length===3?"1 – 3 – 5 · one-hand root shape":"1 – 3 – 5 + add top note with 2 or 4");
+  infoEl.innerHTML=`<span class="pill"><b>${esc(name)}</b> = ${ch.notes.map(esc).join(" · ")}</span><span class="pill">Hand shape: ${esc(fingers)}</span><span class="pill">${esc(ch.use)}</span>`;
 }
+const VOICE_LOW=48, VOICE_HIGH=71, VOICE_TARGET=57;
 function chordMidis(name){
   const ch=CHORDS[name]; if(!ch||!ch.notes||!ch.notes.length)return [];
-  const rootPc=NOTES.indexOf(ch.notes[0]); if(rootPc<0)return [];
-  let prev=rootPc+48; while(prev<53)prev+=12; while(prev>64)prev-=12;
-  const midis=[prev];
-  for(const note of ch.notes.slice(1)){
-    const pc=NOTES.indexOf(note); if(pc<0)continue;
-    let m=prev+1; while(m%12!==pc)m++;
-    midis.push(m); prev=m;
+  const pcs=ch.notes.map(pitchClass); if(pcs.some(pc=>pc<0))return [];
+  let best=null;
+  for(let root=pcs[0]+36; root<=VOICE_HIGH; root+=12){
+    let prev=root-1; const midis=[];
+    for(const pc of pcs){let m=prev+1; while(m%12!==pc)m++; midis.push(m); prev=m;}
+    if(midis[0]>=VOICE_LOW&&midis[midis.length-1]<=VOICE_HIGH){
+      const score=Math.abs(midis[0]-VOICE_TARGET);
+      if(!best||score<best.score)best={midis,score};
+    }
   }
-  return midis;
+  return best?best.midis:[];
 }
 function playChord(name){
   chordMidis(name).forEach((m,i)=>playPianoNote(m,{delay:i*.012,velocity:i===0?.62:.55,holdDur:1.9}));
@@ -838,7 +938,8 @@ const setSP=t=>{ if(spLabel) spLabel.textContent=t; };
 const presetEls=[...document.querySelectorAll('.preset')];
 function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+":"+String(s%60).padStart(2,'0');}
 function draw(){const t=fmt(remainMs);disp.textContent=t;document.title=running?`${t} \u00b7 Piano practice`:HOME_TITLE;}
-function segmentFor(elapsedMs,totalMs){const f=totalMs>0?elapsedMs/totalMs:0;if(f<0.15)return 'Warm-up chords';if(f<0.35)return 'Ear game';if(f<0.85)return 'One song, slowly';return 'Improvise freely';}
+const SEG_WARMUP_MS=5*60*1000;
+function segmentFor(elapsedMs,totalMs){const f=totalMs>0?elapsedMs/totalMs:0;if(elapsedMs<SEG_WARMUP_MS)return 'Warm-up chords';if(f<0.35)return 'Ear game';if(f<0.85)return 'One song, slowly';return 'Improvise freely';}
 function updateSegmentLabel(force){
   if(!running)return;
   const seg=segmentFor(totalSec*1000-remainMs,totalSec*1000);
@@ -900,6 +1001,7 @@ window.addEventListener('pagehide',saveTimer);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveTimer();});
 loadTimer();
 draw();
+})();
 </script>
 </body>
 </html>
