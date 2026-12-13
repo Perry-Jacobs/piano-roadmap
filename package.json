@@ -1,0 +1,15 @@
+{
+  "name": "piano-roadmap",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "vite build",
+    "test": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

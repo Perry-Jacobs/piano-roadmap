@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piano Without Sheet Music — Roadmap to Pro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0d0b'/%3E%3Crect x='9' y='13' width='46' height='30' rx='4' fill='%23f3ead8'/%3E%3Crect x='19' y='13' width='7' height='18' fill='%23111'/%3E%3Crect x='28.5' y='13' width='7' height='18' fill='%23111'/%3E%3Crect x='38' y='13' width='7' height='18' fill='%23111'/%3E%3Ccircle cx='32' cy='52' r='5' fill='%23d4a24e'/%3E%3Cpath d='M36 52V40l9-2v12' stroke='%23d4a24e' stroke-width='3' fill='none'/%3E%3C/svg%3E" type="image/svg+xml">
+<meta name="theme-color" content="#0e0d0b">
+<script>(function(){var t=null;try{t=localStorage.getItem('piano-theme');}catch(e){} if(t!=='light'&&t!=='dark'){try{t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}catch(e){t='dark';}} document.documentElement.dataset.theme=t;})();</script>
+<style>
+  :root{
+    --bg:#0e0d0b; --panel:#171512; --panel2:#1f1c17; --line:#2e2a22;
+    --ivory:#f3ead8; --muted:#a99f8a; --gold:#d4a24e; --gold2:#f0c67a;
+    --green:#7fc97f; --radius:16px;
+    --mile:#9fd49f; --mile-border:#2e4a2c;
+    --drill:#100e0a; --pill:#26221b; --done-bg:#141a13;
+    --note-bg:#1d1a12; --note-text:#d8c9a3; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ivory);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+  a{color:var(--gold2)}
+  /* HERO */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(900px 420px at 20% -10%,#3a2f18 0%,transparent 60%),radial-gradient(800px 400px at 90% 0%,#23201a 0%,transparent 55%),var(--bg)}
+  .hero-inner{max-width:1080px;margin:0 auto;padding:52px 22px 30px}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:700}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,7vw,58px);line-height:1.05;margin:12px 0 14px;font-weight:600}
+  h1 em{color:var(--gold2);font-style:italic}
+  .hero p.lead{color:var(--muted);max-width:680px;font-size:17px;margin:0 0 22px}
+  .hero-stats{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0 6px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:150px;flex:1}
+  .stat b{font-size:26px;display:block;color:var(--gold2)}
+  .stat span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .bar{height:10px;background:var(--pill);border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0%;transition:width .5s ease;border-radius:99px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ivory);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;transition:.2s}
+  button:hover{border-color:var(--gold);color:var(--gold2)}
+  button.primary{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+  button.primary:hover{background:var(--gold2);color:#1a1408}
+  button.active{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+  .preset{padding:8px 12px}
+  select{background:var(--panel2);color:var(--ivory);border:1px solid var(--line);border-radius:99px;padding:10px 14px;font-size:14px;font-weight:600}
+  /* piano strip decoration */
+  .strip{display:flex;margin-top:28px;border:1px solid var(--line);border-radius:12px;overflow:hidden;height:54px}
+  .strip div{flex:1;background:linear-gradient(#f6efdd,#d8cdb2);border-right:1px solid #b8ab8a;position:relative}
+  .strip div::after{content:"";position:absolute;top:0;right:-35%;width:70%;height:60%;background:#111;border-radius:0 0 4px 4px;z-index:2}
+  .strip div:nth-child(7n)::after{display:none}
+  /* LAYOUT */
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 22px 70px}
+  .grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-bottom:26px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h2{font-family:Georgia,serif;margin:0 0 6px;font-size:24px}
+  .card p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+  /* chord explorer */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .chip{padding:8px 14px;font-size:14px}
+  .chip.active{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+  .piano{position:relative;height:150px;display:flex;margin:16px 0 8px;user-select:none}
+  .wkey{flex:1;background:linear-gradient(#fffaf0,#e9e0c8);border:1px solid #999;border-radius:0 0 6px 6px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px;color:#777;font-size:11px;font-weight:700;font-family:inherit}
+  .wkey.hit{background:linear-gradient(#ffe1a0,#d4a24e);color:#4a3205}
+  .bkey{position:absolute;top:0;width:4.2%;height:60%;background:linear-gradient(#3a3a3a,#050505);border:1px solid #000;border-radius:0 0 5px 5px;z-index:3;color:#ccc;font-size:9px;display:flex;align-items:flex-end;justify-content:center;padding:0 0 5px;font-family:inherit}
+  .bkey.hit{background:linear-gradient(#e8b45a,#9a6b1f);color:#1a1200}
+  .chord-info{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .pill{background:var(--pill);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
+  .pill b{color:var(--gold2)}
+  /* timer */
+  .timer-big{font-family:Georgia,serif;font-size:56px;text-align:center;line-height:1;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+  .timer-label{text-align:center;color:var(--muted);font-size:13px;min-height:20px}
+  .seg{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .seg:last-child{border-bottom:0}
+  .seg span{color:var(--muted)}
+  /* stages */
+  .stage-head{display:flex;gap:16px;align-items:flex-start;margin:34px 0 14px}
+  .num{width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:var(--gold);color:#1a1408;font-family:Georgia,serif;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .stage-head h2{font-family:Georgia,serif;font-size:clamp(22px,3.5vw,30px);margin:2px 0 4px}
+  .stage-head p{margin:0;color:var(--muted);max-width:720px;font-size:15px}
+  .stage-meta{margin-left:auto;text-align:right;flex:0 0 auto}
+  .stage-meta b{font-size:20px;color:var(--gold2)}
+  .stage-meta span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .stage-bar{height:6px;background:var(--pill);border-radius:99px;overflow:hidden;margin:0 0 14px 68px}
+  .stage-bar>i{display:block;height:100%;background:var(--green);width:0%;transition:width .5s}
+  @media(max-width:640px){.stage-meta{display:none}}
+  .task{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px 68px;display:flex;gap:14px;transition:.2s}
+  .task.done{opacity:.62;border-color:#33512f;background:var(--done-bg)}
+  .task.done h3{text-decoration:line-through;text-decoration-color:var(--green)}
+  .task input{width:24px;height:24px;accent-color:var(--green);margin-top:3px;flex:0 0 auto;cursor:pointer}
+  .task h3{margin:0 0 4px;font-size:16px}
+  .task p{margin:0;color:var(--muted);font-size:14px}
+  .drill{margin-top:10px;background:var(--drill);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+  .drill b{color:var(--gold2)}
+  .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:11px;letter-spacing:.04em;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+  .tag.time{color:var(--gold2);border-color:#4d3d1c}
+  .tag.mile{color:var(--mile);border-color:var(--mile-border)}
+  .hidden-task{display:none}
+  .empty{display:none;text-align:center;color:var(--muted);padding:30px;border:1px dashed var(--line);border-radius:14px;margin-left:68px}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;padding:26px 22px 40px}
+  .note{background:var(--note-bg);border:1px solid #4d3d1c;border-radius:14px;padding:16px 18px;margin:26px 0 0 68px;font-size:14px;color:var(--note-text)}
+  /* ---- theme, icons, reference dropdowns, responsive refinements ---- */
+  html[data-theme="light"]{
+    --bg:#f6f1e4; --panel:#fffdf6; --panel2:#f1e9d4; --line:#ddd0b4;
+    --ivory:#241c0e; --muted:#6f6350; --gold:#a87b24; --gold2:#7c5510;
+    --green:#3e7d3a; --mile:#256b2e; --mile-border:#9dbb96; --drill:#f1e9d4; --pill:#efe6cf; --done-bg:#edf3e3;
+    --note-bg:#f7ecd0; --note-text:#6b5410; color-scheme:light;
+  }
+  html[data-theme="dark"]{color-scheme:dark}
+  html[data-theme="light"] .hero{background:radial-gradient(900px 420px at 20% -10%,#f3dfae 0%,transparent 60%),radial-gradient(800px 400px at 90% 0%,#eadfc6 0%,transparent 55%),var(--bg)}
+  body,.card,.task,.stat,select,.pill,.drill,.ref-panel,.note{transition:background-color .35s ease,border-color .35s ease,color .35s ease}
+  .ic{width:18px;height:18px;flex:0 0 auto;vertical-align:-3px}
+  .ic.sm{width:14px;height:14px}
+  .toolbar button,.ref-toggle{display:inline-flex;align-items:center;gap:8px}
+  .card h2{display:flex;align-items:center;gap:10px}
+  .card h2 .ic{color:var(--gold)}
+  .note .ic{color:var(--gold2)}
+  /* floating theme toggle */
+  .theme-toggle{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--gold);color:#1a1408;border:2px solid var(--gold2);box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:60;transition:transform .2s ease,background-color .35s ease,border-color .35s ease,color .35s ease}
+  .theme-toggle:hover{transform:translateY(-2px);color:#1a1408}
+  .theme-toggle .ic{width:24px;height:24px}
+  .icon-sun,.icon-moon{display:none}
+  html[data-theme="dark"] .icon-sun{display:block}
+  html[data-theme="light"] .icon-moon{display:block}
+  /* reference dropdowns */
+  .task{flex-direction:column}
+  .task-main{display:flex;gap:14px;cursor:pointer;flex:1;min-width:0}
+  .task-refs{margin-left:38px}
+  .stage-refs{margin:0 0 14px 68px}
+  .ref-toggle{width:100%;justify-content:flex-start;border-radius:12px;background:var(--panel2);font-size:13.5px;padding:10px 14px;text-align:left}
+  .ref-toggle .ref-chev{margin-left:auto;transition:transform .25s ease}
+  .ref-toggle.open .ref-chev{transform:rotate(180deg)}
+  .ref-toggle .ic{color:var(--gold2)}
+  .ref-panel{margin-top:10px;background:var(--drill);border:1px solid var(--line);border-radius:12px;padding:8px}
+  .ref-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  .ref-link{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;text-decoration:none;color:var(--ivory);border:1px solid transparent}
+  .ref-link:hover{background:var(--panel2);border-color:var(--line)}
+  .ref-link .ic{color:var(--gold2)}
+  .ref-link .ic:last-child{margin-left:auto;color:var(--muted);width:15px;height:15px}
+  .ref-link-text{display:flex;flex-direction:column;min-width:0}
+  .ref-link-text b{font-size:14px}
+  .ref-link-text small{color:var(--muted);font-size:12px}
+  .ref-empty{color:var(--muted);font-size:13px;padding:8px}
+  .wrap{padding-bottom:96px}
+  /* responsive */
+  @media(max-width:640px){
+    .hero-inner{padding:36px 16px 22px}
+    .wrap{padding:20px 14px 96px}
+    .card{padding:18px}
+    .stage-refs{margin-left:0}
+    .stage-head{gap:12px}
+    .num{width:44px;height:44px;flex-basis:44px;font-size:19px}
+    .stage-bar{margin-left:56px}
+    .task{padding:14px;margin-left:0}
+    .empty,.note{margin-left:0}
+    .task-refs{margin-left:0}
+    .timer-big{font-size:clamp(42px,13vw,56px)}
+    .piano{height:118px}
+    .stat{flex:1 1 calc(50% - 14px);min-width:0}
+    .hero-tools>*,.timer-row>*{flex:1 1 40%}
+    .timer-row{justify-content:center}
+  }
+  @media(max-width:480px){
+    .hero-tools>*{flex:1 1 100%;justify-content:center}
+    .piano{height:104px}
+    .bkey{font-size:0}
+    .ref-link{gap:9px;padding:9px 8px}
+    .task-main{gap:10px}
+    .theme-toggle{width:50px;height:50px}
+    .stage-bar{margin-left:0}
+  }
+  @media(max-width:360px){
+    .stat{flex:1 1 100%}
+    .piano{height:94px}
+  }
+  :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+  .piano button:hover{color:inherit;border-color:#999}
+  .wkey:hover,.bkey:hover{filter:brightness(1.06)}
+  .wkey:focus-visible,.bkey:focus-visible{outline-offset:-3px;z-index:4}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  }
+  @media print{
+    :root{--bg:#fff;--panel:#fff;--panel2:#f4f4f4;--line:#ccc;--ivory:#111;--muted:#444;--mile:#256b2e;--mile-border:#8aa583;--drill:#f4f4f4;--pill:#eee;--done-bg:#fff;--note-bg:#fff8e6;--note-text:#111;color-scheme:light}
+    body{background:#fff;color:#111}.hero,.card,.task,.stat{background:#fff;border-color:#ccc}.hero{background:#fff!important}
+    .toolbar,.no-print,.theme-toggle,.strip{display:none!important}.task{break-inside:avoid}.hidden-task{display:flex!important}
+    .ref-panel{display:none!important}.ref-panel:not([hidden]){display:block!important}.ref-toggle{display:none!important}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></g></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></g></symbol>
+<symbol id="i-chevrons-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></g></symbol>
+<symbol id="i-chevrons-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></g></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></g></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></g></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">No sheet music · By ear · By chords</div>
+    <h1>Piano to <em>Professional</em><br>Without Reading Music</h1>
+    <p class="lead">A checkable roadmap from your first chord to playing gigs by ear. No staff notation — only chord diagrams, falling-notes videos, ear training, and real songs. Tick each skill when you can do it smoothly, not just once.</p>
+
+    <div class="hero-stats">
+      <div class="stat"><b id="overallPct">0%</b><span>Roadmap complete</span>
+        <div class="bar" id="overallBarWrap" role="progressbar" aria-label="Roadmap complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="overallBar"></i></div></div>
+      <div class="stat"><b id="doneCount">0 / 0</b><span>Skills ticked</span> </div>
+      <div class="stat"><b>45–90<span style="font-size:15px"> min</span></b><span>Practice / day</span></div>
+      <div class="stat"><b>2–3<span style="font-size:15px"> yrs</span></b><span>To pro level*</span></div>
+    </div>
+
+    <div class="toolbar hero-tools no-print">
+      <select id="filter" aria-label="Filter tasks">
+        <option value="all">Show: All tasks</option>
+        <option value="todo">Show: Still to learn</option>
+        <option value="done">Show: Completed</option>
+      </select>
+      <button type="button" id="continueBtn" class="primary"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span id="continueLabel">Continue where I left off</span></button>
+      <button type="button" id="printBtn"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg><span>Print roadmap</span></button>
+      <button type="button" id="expandRefs"><svg class="ic" aria-hidden="true"><use href="#i-chevrons-up"/></svg><span>Expand all references</span></button>
+      <button type="button" id="collapseRefs"><svg class="ic" aria-hidden="true"><use href="#i-chevrons-down"/></svg><span>Collapse all references</span></button>
+      <button type="button" id="resetBtn"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg><span id="resetLabel">Reset all progress</span></button>
+    </div>
+
+    <div class="strip" id="pianoStrip" aria-hidden="true"></div>
+    <p style="color:var(--muted);font-size:12px;margin-top:10px">*For pop / worship / gigging by-ear piano. Progress auto-saves in this browser.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="grid2">
+    <!-- CHORD EXPLORER -->
+    <section class="card">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg><span>Chord Explorer</span></h2>
+      <p class="sub">This replaces sheet music. Tap a chord, see its keys. Learn these 12 and you can play most pop songs.</p>
+      <div class="chips" id="chips"></div>
+      <div class="piano" id="piano"></div>
+      <div class="chord-info" id="chordInfo"></div>
+      <p class="sub" style="margin-top:12px">Keyboard tip: gold/black highlighted keys = press these. Middle keys around C4 sound best to start.</p>
+    </section>
+
+    <!-- DAILY PRACTICE -->
+    <section class="card">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Today's Practice</span></h2>
+      <p class="sub">One focused session. Short daily beats long weekly.</p>
+      <div class="timer-big" id="timerDisplay" role="timer" aria-label="Practice countdown">45:00</div>
+      <div class="timer-label" id="timerLabel" aria-live="polite">Ready when you are</div>
+      <div class="toolbar timer-row no-print" style="justify-content:center;margin:14px 0">
+        <button class="preset active" data-min="45">45 min</button>
+        <button class="preset" data-min="30">30 min</button>
+        <button class="preset" data-min="60">60 min</button>
+        <button class="preset" data-min="90">90 min</button>
+      </div>
+      <div class="toolbar timer-row no-print" style="justify-content:center;margin:0 0 14px">
+        <button type="button" id="startPause" class="primary"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span class="btn-label">Start</span></button>
+        <button id="timerReset">Reset</button>
+      </div>
+      <div>
+        <div class="seg"><b>1 · Warm-up chords</b><span>5–10 min</span></div>
+        <div class="seg"><b>2 · Ear game</b><span>10 min</span></div>
+        <div class="seg"><b>3 · One song, slowly</b><span>20–40 min</span></div>
+        <div class="seg"><b>4 · Improvise freely</b><span>5–10 min</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="roadmap"></div>
+
+  <div class="note"><b><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg> Honest rule:</b> You can skip reading notation forever. You cannot skip chords, rhythm, and ear training — that <i>is</i> the theory, learned by hand and ear instead of from a book. Tick a box only when you can do it at tempo, smoothly, 3 times in a row.</div>
+</main>
+
+<footer>Piano Without Sheet Music · Built for by-ear players · Ray Charles, Stevie Wonder &amp; Paul McCartney never read sheet music either.</footer>
+
+<span class="sr-only" role="status" id="srStatus"></span>
+
+<button type="button" id="themeToggle" class="theme-toggle no-print" aria-label="Switch to light theme" title="Switch theme">
+  <svg class="ic icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+  <svg class="ic icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+</button>
+
+<script>
+/* ---------- small utilities: escaping, storage, icons ---------- */
+const LS={done:'piano-roadmap-v1',open:'piano-refs-open-v1',theme:'piano-theme',timer:'piano-timer-v1'}; // theme key mirrors the <head> bootstrap script -- keep in sync
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{try{const x=new URL(u,location.href);return (x.protocol==='https:'||x.protocol==='http:')?x.href:'#';}catch(e){return '#';}};
+const slugify=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'item';
+const store={
+ get(key,fallback){try{const raw=localStorage.getItem(key);if(raw==null)return fallback;const v=JSON.parse(raw);return v===undefined?fallback:v;}catch(e){return fallback;}},
+ set(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}},
+ getRaw(key){try{return localStorage.getItem(key);}catch(e){return null;}},
+ setRaw(key,value){try{localStorage.setItem(key,value);return true;}catch(e){return false;}},
+ remove(key){try{localStorage.removeItem(key);}catch(e){}}
+};
+const icon=(name,cls)=>`<svg class="${cls||'ic'}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const ICONS={clock:icon('clock','ic sm'),check:icon('check','ic sm'),book:icon('book'),video:icon('video'),external:icon('external'),music:icon('music'),chevron:icon('chevron','ic sm ref-chev')};
+document.querySelectorAll('button').forEach(b=>{b.type='button';});
+
+const STAGES = [
+{
+ title:"Set Up & Find Your Way Around", when:"Week 1 · Days 1–7",
+ desc:"Sit correctly, learn where notes live by touch and sound — no staff, no note names on a page.",
+ tasks:[
+  {t:"Set up posture & bench", d:"Bench height so forearms are level. Sit near the edge, feet flat, shoulders relaxed, fingers curved like holding a ball.", drill:"Sit and play random black/white keys for 2 min letting hands hang loose. Tension = slower later.", time:"Day 1", mile:"Hands feel relaxed after 10 min"},
+  {t:"Learn the black-key groups (2 & 3)", d:"Every keyboard repeats: groups of 2 black keys, then 3. Learn to find C (left of the 2-group) by touch, eyes closed.", drill:"Close eyes. Find every C across the piano, then every F (left of 3-group). Repeat daily.", time:"Days 1–3", mile:"Find any C / F blindfolded, 5 in a row"},
+  {t:"Know note names A–G on white keys", d:"From any C, the white keys are C D E F G A B. That's it — you only need this to read chord diagrams like “Am”.", drill:"Say names aloud while pressing C-D-E-F-G-A-B-C slowly with one finger.", time:"Days 2–4", mile:"Name any white key instantly"},
+  {t:"Play your first melodies by ear", d:"Use falling-notes (Synthesia) videos or watch hands on YouTube. Start with one-finger / right-hand melodies you already know.", drill:"Find “Happy Birthday” or “Mary Had a Little Lamb” by trial and error. Sing first, then hunt the note.", time:"Week 1", mile:"Play a 6–8 note melody from memory"},
+  {t:"Feel rhythm with a metronome", d:"Download a free metronome app. Set 70 BPM. Clap on every beat before you touch the piano.", drill:"Clap + count “1-2-3-4” to a song you love at home. Then tap left foot as your built-in metronome.", time:"Days 3–7", mile:"Clap in time for a full song"},
+ ]
+},
+{
+ title:"Chords — Your New Alphabet", when:"Weeks 2–6",
+ desc:"Chord diagrams replace sheet music. 7 chords unlock hundreds of songs via I–vi–IV–V.",
+ tasks:[
+  {t:"Major chords: C, G, F, D", d:"C = C-E-G · G = G-B-D · F = F-A-C · D = D-F♯-A. Press all 3 notes together with fingers 1-3-5.", drill:"Use the Chord Explorer above. Play each chord 20×, then sing its 3 notes.", time:"Week 2", mile:"Play C, G, F without looking down"},
+  {t:"Minor chords: Am, Dm, Em", d:"Am = A-C-E · Dm = D-F-A · Em = E-G-B. Minor = sadder sound, same 3-finger shape, different keys.", drill:"Alternate C → Am → F → G. This 4-chord loop is 100+ famous songs.", time:"Week 2–3", mile:"Loop C-Am-F-G at 80 BPM, no stops"},
+  {t:"Clean, fast chord changes", d:"Pros aren't faster — they waste no movement. Keep fingers close to keys, move as a hand-shape.", drill:"Timer drill: 1 minute, count how many clean C→G→Am→F changes. Beat your score daily.", time:"Weeks 3–4", mile:"20+ clean changes in 60 seconds"},
+  {t:"The magic progression I–vi–IV–V", d:"In C: C-Am-F-G. In G: G-Em-C-D. Learn the pattern of sounds, not just C. Search: “4 chords 100 songs piano”.", drill:"Play the loop, then play along to Let It Be, Hallelujah, Perfect, With or Without You.", time:"Weeks 4–6", mile:"Play 3 full songs using only this loop"},
+  {t:"Add the pedal & simple rhythm", d:"Hold the right pedal down for pop ballads so chords ring together. Tap foot on 1 & 3.", drill:"Play C-Am-F-G with pedal, slow. Lift/re-press pedal each new chord so it doesn't blur.", time:"Weeks 4–6", mile:"Ballad loop sounds smooth, not muddy"},
+  {t:"First 3 complete songs by memory", d:"Pick easy ones: Let It Be (Beatles), Hallelujah (Cohen), A Thousand Years. Learn verse+chorus only, then replay.", drill:"Loop one song 10× slowly with YouTube at 0.75× speed. Then play it alone, recorded on phone.", time:"Weeks 5–8", mile:"3 songs, start to finish, no video"},
+ ]
+},
+{
+ title:"Left-Hand Patterns & Real Songs", when:"Weeks 7–12",
+ desc:"Stop block-chord pressing. This is where it starts sounding professional.",
+ tasks:[
+  {t:"Bass + chord (oom-pah)", d:"Left hand: low root note, then chord higher up, alternating. Pattern: BASS-chord-chord.", drill:"Over C-Am-F-G: low C, chord, chord · low A, chord, chord… 5 min daily.", time:"Week 7–8", mile:"Oom-pah loop without thinking"},
+  {t:"Broken chords / arpeggios", d:"Roll chord notes one by one: C-E-G-E-G instead of all together. The Ed Sheeran / Taylor Swift piano sound.", drill:"C chord arpeggio up-down, then Am, F, G. Gradually speed up with metronome.", time:"Weeks 8–10", mile:"Smooth rolling loop at 90 BPM"},
+  {t:"Transpose I–vi–IV–V to all 12 keys", d:"Learn the loop shape in G, D, A, E, F, B♭… Use chord charts (letters) — e.g. Ultimate Guitar / Chordify — not staff.", drill:"One new key per day. Play loop in that key, then move a favourite song into it.", time:"Weeks 9–12", mile:"Loop in any key within 30 seconds"},
+  {t:"Song structure: intro–verse–chorus", d:"Most pop = Intro, Verse, Pre, Chorus, Verse, Chorus, Bridge, Chorus. Learn to loop verses and build choruses louder.", drill:"Take one song apart: write V=circle verse chords, C=chorus chords on paper (letters only).", time:"Weeks 10–12", mile:"Play a song's full structure by memory"},
+  {t:"Dynamics & expression", d:"Same chords, played soft = verse, loud + higher = chorus. Use velocity/air by pressing harder and adding octave.", drill:"Play one loop 3 ways: whisper-soft, normal, big chorus. Record all three.", time:"Week 12", mile:"Friend can hear verse vs chorus clearly"},
+  {t:"Grow to 10 memorised songs", d:"Mix tempos: 1 ballad, 1 happy pop, 1 emotional slow song. Memory tip: learn chords first, melody second.", drill:"Weekly test: play 3 random songs from your list back-to-back like a mini-concert.", time:"Month 3", mile:"10 songs, no breaks, from memory"},
+ ]
+},
+{
+ title:"Play By Ear & Improvise", when:"Months 4–6",
+ desc:"The pro leap: hear a song → play it. Improvise over any loop without written notes.",
+ tasks:[
+  {t:"Hum it, then find it", d:"Core by-ear method: sing the melody clearly in your head, then hunt one note at a time until mouth matches fingers.", drill:"Daily: pick a nursery/ad tune you know. Find it on piano without any video. 10 min only.", time:"Month 4", mile:"Find a new simple melody in <10 min"},
+  {t:"Hear the chord underneath", d:"Sing a song's bass/root movement. Most pop bass = chord root. Guess I-vi-IV-V first — you're right surprisingly often.", drill:"Listen to radio/Spotify: pause each chorus, guess its 4 chords, test on piano.", time:"Months 4–5", mile:"Guess 3 of 4 chords in a chorus"},
+  {t:"Pentatonic improv (black keys)", d:"Right hand: ONLY black keys. Left hand: C-Am-F-G loop. Black keys always fit over those chords in C minor pentatonic.", drill:"Improvise 3 min daily over the loop. Sing along with what you play. No wrong notes here.", time:"Month 4–5", mile:"3-minute improv you enjoy listening to"},
+  {t:"Pentatonic improv in every key", d:"Move the black-key shape up/down by semitones, or use white-key pentatonic: C-D-E-G-A in C major.", drill:"Improv over loops in G, D, F. Use Chordify to get any song's chords in letters.", time:"Months 5–6", mile:"Improv comfortably in 4+ keys"},
+  {t:"Invent bass lines & fills", d:"Between vocal lines, add a little run: walk up the chord notes to the next chord. This fills gaps like a pro.", drill:"Over C-Am-F-G, add a 3-note fill at the end of every 4 bars. Record it.", time:"Month 6", mile:"Add a fill without stopping the loop"},
+  {t:"Record & post weekly", d:"Phone recording is your teacher. Post covers on Instagram/TikTok/YouTube — by-ear pianists get discovered this way.", drill:"Every Sunday: record 1 song or 1 improv. Keep a folder — progress will shock you in 3 months.", time:"Ongoing", mile:"12 recordings posted"},
+ ]
+},
+{
+ title:"Repertoire, Styles & Playing Requests", when:"Months 7–12",
+ desc:"Become employable: many songs, several styles, and the ability to fake any request.",
+ tasks:[
+  {t:"Expand to 30-song repertoire", d:"Add 2 songs/week. Mix: pop ballads, upbeat pop, worship, classic hits, one Beatles/Elton/Sade-style staple.", drill:"Maintain a setlist doc: Song | Key | Chords | LH pattern. Review shaky ones weekly.", time:"Months 7–10", mile:"30 songs ready to play on demand"},
+  {t:"Fake any song from chord charts", d:"Client requests a song? Search its letter-chords (Ultimate Guitar), pick I-vi-IV-V version, play melody by ear on top.", drill:"Ask a friend to name 5 songs. In 15 min each, get chords + melody working. Time yourself.", time:"Months 8–11", mile:"Fake a new song in under 15 minutes"},
+  {t:"Style 1 — Pop ballad piano", d:"Arpeggios + pedal + big choruses. Reference: Adele, Lewis Capaldi, Coldplay ballads.", drill:"Learn 2 songs in this style fully, copying dynamics from the original recording.", time:"Month 9", mile:"Ballad that makes a listener feel it"},
+  {t:"Style 2 — Worship / ambient pads", d:"Slow rolling chords, lots of pedal, space between notes. Reference: Hillsong-style intros, movie piano.", drill:"Improvise a 5-min worship loop: Am-F-C-G, arpeggios, swell volume slowly.", time:"Month 10", mile:"5-min loop with no repeated boredom"},
+  {t:"Style 3 — Blues / boogie / funk comping", d:"12-bar blues: I-I-I-I-IV-IV-I-I-V-IV-I-V (in C: C-C-C-C-F-F-C-C-G-F-C-G). Short rhythmic chords for energy.", drill:"Loop 12-bar blues, practise stops and short stabs on the beat with a drum track on YouTube.", time:"Months 10–12", mile:"12-bar blues loop tight with drums"},
+  {t:"Medleys & smooth transitions", d:"Songs sharing I-vi-IV-V can melt into each other. Pros chain 5 songs with no pause for weddings/events.", drill:"Chain Let It Be → Hallelujah → With or Without You using the same loop, no stopping.", time:"Month 11–12", mile:"10-minute non-stop medley"},
+ ]
+},
+{
+ title:"Professional Level", when:"Year 2+",
+ desc:"You are now the pianist people call. Skill + reliability + repertoire.",
+ tasks:[
+  {t:"Play any heard song, any key, in minutes", d:"The defining pro skill for by-ear pianists: listen twice, find melody + chords, transpose to singer's key instantly.", drill:"Weekly exam: pick a song you've never played. 10-minute timer. Record the result.", time:"Year 2", mile:"New song working in <10 min, reliably"},
+  {t:"50–100 song setlist (2–3 hours)", d:"Enough for a full gig/event with no repeats. Categorise: ceremony, dinner, party, requests.", drill:"Build setlists for 3 occasions: wedding, restaurant, party. Test each once live for friends.", time:"Year 2", mile:"3 full setlists ready to perform"},
+  {t:"Improvise a 20-minute set", d:"One chord loop, endless variation: rhythm, octave, arpeggio, melody invention. The skill behind lounge/event work.", drill:"Timer improv sessions weekly: 20 min, record, note best 2 minutes to reuse as intros.", time:"Year 2", mile:"20-min improv people can listen to"},
+  {t:"Accompany a singer & adjust on stage", d:"Follow a vocalist, watch their hand cue, transpose mid-song if they struggle, extend/shorten endings.", drill:"Play with a singer (or vocal track) weekly. Practise ending on their cue, not the recording's.", time:"Year 2", mile:"Recover gracefully from a wrong cue"},
+  {t:"Build your public portfolio", d:"YouTube/Instagram covers, a demo reel (3 best songs), testimonials. This is your CV without exams.", drill:"Post 2 covers/month. Pin your best 3. Note which style gets most bookings/messages.", time:"Ongoing", mile:"Demo reel + regular posts live"},
+  {t:"Gig craft: gear, pricing, reliability", d:"Transportable keyboard/gear list, setlist planning, contracts/deposits basics, backup plan. Pros get rebooked for reliability.", drill:"Do 3 low-pressure gigs (friends, cafes, church/community) before charging full rates.", time:"Year 2+", mile:"First paid booking completed"},
+ ]
+}
+];
+
+/* ---------- references & videos: authoring tables, merged into stage/task objects below (new entries may use inline refs/r) ---------- */
+const YT=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const VR=(label,q)=>({k:'video',label,url:YT(q)});
+const LK=(k,label,url)=>({k,label,url});
+const KIND={video:'Video \u00b7 YouTube search',guide:'Reference guide',tool:'Online tool',practice:'Guided practice',music:'Practice resource'};
+function refListHTML(refs){
+ if(!refs||!refs.length) return '<li><span class="ref-empty">No references yet.</span></li>';
+ return refs.map(r=>`<li><a class="ref-link" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener noreferrer">${ICONS[r.k]||ICONS.book}<span class="ref-link-text"><b>${esc(r.label)}</b><small>${esc(KIND[r.k]||'Reference')}</small></span>${ICONS.external}</a></li>`).join('');
+}
+const STAGE_REFS=[
+ [VR("Complete piano setup for beginners \u2014 posture, keys, first melody","piano beginners complete first lesson posture keyboard"),LK('guide',"Music Theory for Musicians \u2014 free lessons","https://www.musictheory.net/lessons")],
+ [VR("Piano chords for beginners \u2014 C Am F G complete lesson","piano chords beginners C Am F G complete lesson"),LK('tool',"Chordify \u2014 find any song's chords","https://chordify.net/")],
+ [VR("Left-hand accompaniment patterns on piano \u2014 full guide","piano left hand accompaniment patterns complete guide"),LK('practice',"Flowkey \u2014 learn real songs step by step","https://www.flowkey.com/")],
+ [VR("Play piano by ear \u2014 beginner to intermediate method","play piano by ear method beginners to intermediate"),VR("Pentatonic improvisation on piano \u2014 complete guide","pentatonic improvisation piano complete guide")],
+ [VR("Wedding & church pianist skills \u2014 requests, styles, medleys","wedding pianist skills requests styles medleys piano"),LK('tool',"Ultimate Guitar \u2014 song chord charts","https://www.ultimateguitar.com/")],
+ [VR("Professional by-ear pianist \u2014 gigging, setlists, requests","professional pianist by ear gigging setlists requests"),LK('practice',"Piano Marvel \u2014 guided practice and repertoire","https://www.pianomarvel.com/")]
+];
+const TASK_REFS={
+1:[VR("Piano posture & hand position \u2014 beginner tutorial","piano posture hand position beginners tutorial"),VR("How to sit at the piano correctly","how to sit at piano correct posture")],
+2:[VR("Find C and F on the piano (2 & 3 black-key groups)","find C F piano black key groups beginners"),VR("Piano keyboard layout for beginners","piano keyboard layout beginners white black keys")],
+3:[VR("Learn note names on the piano keyboard","learn piano note names beginners"),LK('guide',"Music Theory for Musicians \u2014 lessons","https://www.musictheory.net/lessons")],
+4:[VR("Happy Birthday \u2014 easy piano tutorial (falling notes)","happy birthday easy piano tutorial falling notes"),VR("Mary Had a Little Lamb \u2014 easy piano tutorial","mary had a little lamb piano tutorial easy")],
+5:[VR("How to practise with a metronome for beginners","how to use metronome piano beginners"),LK('tool',"Free online metronome","https://www.flutetunes.com/metronome/")],
+6:[VR("C G F D piano chords for beginners (with diagrams)","beginner piano chords C G F D"),VR("Major chord shapes on piano explained visually","major chords piano shapes finger position")],
+7:[VR("Am Dm Em piano chords for beginners","Am Dm Em piano chords beginners"),VR("Major vs minor chords on piano","major vs minor chords piano explained")],
+8:[VR("Piano chord-change exercises for beginners","piano chord changes exercise beginners"),VR("How to play chord changes faster on piano","play piano chord changes faster tips")],
+9:[VR("4 chords, 100 songs \u2014 piano progression explained","4 chords 100 songs piano I vi IV V"),VR("Let It Be \u2014 easy piano tutorial with chords","let it be easy piano tutorial chords")],
+10:[VR("How to use the piano pedal correctly (damper pedal)","how to use piano damper pedal beginners"),VR("Piano pedalling for pop ballads tutorial","piano pedal pop ballad tutorial")],
+11:[VR("Hallelujah \u2014 easy piano tutorial","hallelujah easy piano tutorial"),VR("A Thousand Years \u2014 easy piano tutorial","a thousand years piano tutorial easy")],
+12:[VR("Left-hand patterns \u2014 bass and chord (oom-pah)","piano left hand bass chord pattern beginners"),VR("Oom-pah piano accompaniment tutorial","oom pah piano accompaniment tutorial")],
+13:[VR("Piano arpeggios for beginners \u2014 broken chords","piano arpeggios beginners broken chords"),VR("Rolling chords piano tutorial for pop songs","rolling chords piano tutorial")],
+14:[VR("I\u2013vi\u2013IV\u2013V progression in every key on piano","I vi IV V progression every key piano"),LK('tool',"Chordify \u2014 find any song's chords","https://chordify.net/")],
+15:[VR("Pop song structure explained for pianists","pop song structure verse chorus bridge piano"),VR("How to learn a song by sections on piano","learn piano song by sections verse chorus")],
+16:[VR("Dynamics in piano playing \u2014 loud vs soft expression","piano dynamics expression beginners"),VR("Make piano verses quiet and choruses big","piano verse chorus dynamics tutorial")],
+17:[VR("Easy piano songs everyone should know","easy piano songs beginners list"),LK('practice',"Flowkey \u2014 learn real songs step by step","https://www.flowkey.com/")],
+18:[VR("Learn piano by ear \u2014 find melodies without sheet music","learn piano by ear find melody beginners"),VR("Play-by-ear piano exercises for beginners","play by ear piano exercises beginners")],
+19:[VR("Ear training: hear chord progressions by ear","ear training hear chord progressions piano"),LK('guide',"Music Theory for Musicians \u2014 lessons & exercises","https://www.musictheory.net/lessons")],
+20:[VR("Black-key pentatonic improvisation for beginners","black keys piano improvisation beginners pentatonic"),VR("Improvise on piano with only the black keys","improvise piano black keys only tutorial")],
+21:[VR("Pentatonic scale on piano \u2014 patterns in all keys","pentatonic scale piano all keys"),LK('tool',"Chordify \u2014 practice improv over any song","https://chordify.net/")],
+22:[VR("Piano fills and runs between chords","piano fills runs between chords tutorial"),VR("Left-hand bass-line patterns on piano","piano left hand bass line patterns")],
+23:[VR("How to record piano covers with your phone","record piano covers phone tips"),LK('practice',"Hoffman Academy \u2014 guided piano lessons","https://www.hoffmanacademy.com/")],
+24:[VR("30 songs to learn \u2014 beginner piano repertoire","30 easy piano songs beginners repertoire"),LK('practice',"Skoove \u2014 structured song lessons","https://www.skoove.com/en/")],
+25:[VR("Play any song by ear from chord charts","fake piano songs chord charts by ear"),LK('tool',"Ultimate Guitar \u2014 song chord charts","https://www.ultimateguitar.com/")],
+26:[VR("Pop ballad piano style \u2014 arpeggios & big choruses","pop ballad piano tutorial arpeggios"),VR("Adele-style piano ballad tutorial (easy)","adele style piano ballad tutorial easy")],
+27:[VR("Worship piano tutorial \u2014 pads and rolling chords","worship piano tutorial pads rolling chords"),VR("Ambient worship piano improvisation loop","ambient worship piano improvisation loop")],
+28:[VR("12-bar blues piano for beginners","12 bar blues piano beginners tutorial"),VR("Funk piano comping patterns for beginners","funk piano comping patterns beginners")],
+29:[VR("Piano medley transitions \u2014 songs with the same progression","piano medley transitions same chord progression"),VR("Chain songs together on piano smoothly","chain piano songs medley tutorial")],
+30:[VR("Transpose piano songs to any key by ear","transpose piano any key by ear tutorial"),VR("Learn songs by ear on piano \u2014 full method","learn piano songs by ear full method")],
+31:[VR("Wedding pianist setlist ideas \u2014 ceremony, dinner, party","wedding pianist setlist ideas"),VR("How to build a gig setlist as a pianist","build piano gig setlist")],
+32:[VR("Long piano improvisation over one chord loop","piano improvisation 20 minutes chord loop"),VR("Keep piano improvisation interesting \u2014 variations","make piano improvisation interesting variations")],
+33:[VR("How to accompany a singer on piano","accompany singer piano tips"),VR("Piano accompanist tips \u2014 follow cues & transpose","piano accompanist tips transpose singer")],
+34:[VR("Piano cover videos \u2014 make them sound professional","piano cover tutorial pro sound recording"),LK('practice',"Piano Marvel \u2014 guided practice & repertoire","https://www.pianomarvel.com/")],
+35:[VR("Event pianist \u2014 gear, pricing and bookings","event pianist gear pricing bookings tips"),VR("Your first paid piano gig \u2014 what to prepare","first paid piano gig preparation")]
+};
+/* Stable slug IDs + one-time merge of the authoring tables into the data objects.
+   Rendering/state below only ever use stage.id / task.id / .refs. Legacy positional
+   IDs from earlier saves (t1..t35, sr-0.., tr-t1..) are migrated by current order. */
+let __ord=0;
+STAGES.forEach((stage,si)=>{
+ stage.id=slugify(stage.title);
+ stage.refs=stage.refs||STAGE_REFS[si]||[];
+ stage.tasks.forEach(task=>{task.id=slugify(task.t);__ord++;task.refs=task.r||TASK_REFS[__ord]||[];});
+});
+const ORDERED_TASKS=STAGES.flatMap(s=>s.tasks);
+const TASK_IDS=new Set(ORDERED_TASKS.map(t=>t.id));
+const PANEL_IDS=new Set(STAGES.flatMap(s=>[`sr-${s.id}`,...s.tasks.map(t=>`tr-${t.id}`)]));
+function loadIdSet(key,mapper){
+ const raw=store.get(key,[]);
+ const arr=Array.isArray(raw)?raw.filter(v=>typeof v==='string') : [];
+ return new Set(arr.map(mapper).filter(Boolean));
+}
+let done=loadIdSet(LS.done,id=>{
+ const m=id.match(/^t(\d+)$/);
+ if(m){const t=ORDERED_TASKS[+m[1]-1];return t?t.id:null;}
+ return TASK_IDS.has(id)?id:null;
+});
+function saveDone(){store.set(LS.done,[...done].filter(id=>TASK_IDS.has(id)));}
+let openRefs=loadIdSet(LS.open,id=>{
+ const tm=id.match(/^tr-t(\d+)$/); if(tm){const t=ORDERED_TASKS[+tm[1]-1];return t?`tr-${t.id}`:null;}
+ const sm=id.match(/^sr-(\d+)$/); if(sm){const s=STAGES[+sm[1]-1];return s?`sr-${s.id}`:null;}
+ return PANEL_IDS.has(id)?id:null;
+});
+function saveOpen(){store.set(LS.open,[...openRefs].filter(id=>PANEL_IDS.has(id)));}
+const panelRefs=new Map();
+STAGES.forEach(s=>{panelRefs.set(`sr-${s.id}`,s.refs);s.tasks.forEach(t=>panelRefs.set(`tr-${t.id}`,t.refs));});
+function fillPanel(panel){
+ if(!panel||panel.dataset.filled)return;
+ const ul=panel.querySelector('.ref-list');if(!ul)return;
+ ul.innerHTML=refListHTML(panelRefs.get(panel.id)||[]);
+ panel.dataset.filled='1';
+}
+
+const CHORDS = {
+ C:{notes:["C","E","G"],use:"I in C · Start here"},
+ G:{notes:["G","B","D"],use:"V in C · I in G"},
+ Am:{notes:["A","C","E"],use:"vi in C · saddest chord"},
+ F:{notes:["F","A","C"],use:"IV in C"},
+ Dm:{notes:["D","F","A"],use:"ii in C"},
+ Em:{notes:["E","G","B"],use:"iii in C · vi in G"},
+ D:{notes:["D","F#","A"],use:"I in D · V in G"},
+ A:{notes:["A","C#","E"],use:"I in A · V in D"},
+ E:{notes:["E","G#","B"],use:"V in A · I in E"},
+ Bm:{notes:["B","D","F#"],use:"vi in D"},
+ Fmaj7:{notes:["F","A","C","E"],use:"Dreamy F — add E",fingers:"1 – 2 – 3 – 5"},
+ Gadd9:{notes:["G","B","D","A"],use:"Rich G — add A on top",fingers:"1 – 3 – 4 – 5"}
+};
+
+/* done / openRefs state is loaded (with legacy migration) above, before rendering. */
+
+/* ---------- roadmap render ---------- */
+const root=document.getElementById('roadmap');
+const frag=document.createDocumentFragment();
+const total=ORDERED_TASKS.length;
+const taskEls=[], inputEls=[], stageUI=[];
+STAGES.forEach((stage,si)=>{
+  const sec=document.createElement('section');
+  sec.innerHTML=`
+    <div class="stage-head">
+      <div class="num">${si+1}</div>
+      <div><div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700">${esc(stage.when)}</div>
+      <h2>${esc(stage.title)}</h2><p>${esc(stage.desc)}</p></div>
+      <div class="stage-meta"><b data-pct="${si}">0%</b><span data-count="${si}">0/${stage.tasks.length}</span></div>
+    </div>
+    <div class="stage-bar" role="progressbar" aria-label="${esc(stage.title)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i data-bar="${si}"></i></div>
+    <div class="stage-refs">
+      <button type="button" id="sr-${stage.id}-btn" class="ref-toggle ${openRefs.has('sr-'+stage.id)?'open':''}" aria-expanded="${openRefs.has('sr-'+stage.id)}" aria-controls="sr-${stage.id}" data-refs="sr-${stage.id}">${ICONS.book}<span>Stage references &amp; videos (${stage.refs.length})</span>${ICONS.chevron}</button>
+      <div class="ref-panel" id="sr-${stage.id}" aria-labelledby="sr-${stage.id}-btn" ${openRefs.has('sr-'+stage.id)?'':'hidden'}><ul class="ref-list"></ul></div>
+    </div>
+    <div data-stage="${si}"></div>`;
+  stageUI.push({pct:sec.querySelector('[data-pct]'),count:sec.querySelector('[data-count]'),barWrap:sec.querySelector('.stage-bar'),bar:sec.querySelector('[data-bar]'),empty:null});
+  frag.appendChild(sec);
+  const box=sec.querySelector(`[data-stage="${si}"]`);
+  stage.tasks.forEach(t=>{
+    const id=t.id;
+    const el=document.createElement('div');
+    el.className="task"; el.dataset.id=id; el.dataset.stage=si;
+    const refs=t.refs||[];
+    const titleId=`${id}-title`, descId=`${id}-desc`, drillId=`${id}-drill`;
+    el.innerHTML=`
+      <label class="task-main">
+        <input type="checkbox" ${done.has(id)?"checked":""} aria-labelledby="${titleId}" aria-describedby="${descId} ${drillId}">
+        <div style="flex:1;min-width:0">
+          <h3 id="${titleId}">${esc(t.t)}</h3><p id="${descId}">${esc(t.d)}</p>
+          <div class="drill" id="${drillId}"><b>Practice drill:</b> ${esc(t.drill)}</div>
+          <div class="tags"><span class="tag time">${ICONS.clock} ${esc(t.time)}</span><span class="tag mile">${ICONS.check} Done when: ${esc(t.mile)}</span></div>
+        </div>
+      </label>
+      <div class="task-refs">
+        <button type="button" id="tr-${id}-btn" class="ref-toggle ${openRefs.has('tr-'+id)?'open':''}" aria-expanded="${openRefs.has('tr-'+id)}" aria-controls="tr-${id}" data-refs="tr-${id}">${ICONS.book}<span>References &amp; videos (${refs.length})</span>${ICONS.chevron}</button>
+        <div class="ref-panel" id="tr-${id}" aria-labelledby="tr-${id}-btn" ${openRefs.has('tr-'+id)?'':'hidden'}><ul class="ref-list"></ul></div>
+      </div>`;
+    if(done.has(id)) el.classList.add('done');
+    box.appendChild(el);
+    taskEls.push(el); inputEls.push(el.querySelector('input'));
+  });
+  const empty=document.createElement('div'); empty.className="empty";
+  empty.textContent="Nothing here in this view \u2014 change the filter above."; box.appendChild(empty);
+  stageUI[si].empty=empty;
+});
+root.appendChild(frag);
+document.querySelectorAll('.ref-panel:not([hidden])').forEach(fillPanel);
+/* one delegated checkbox handler for the whole roadmap */
+root.addEventListener('change',e=>{
+  const input=e.target.closest('.task input'); if(!input) return;
+  const el=input.closest('.task'), id=el.dataset.id;
+  if(input.checked) done.add(id); else done.delete(id);
+  el.classList.toggle('done',input.checked);
+  saveDone(); refresh(); applyFilter();
+});
+
+const filterEl=document.getElementById('filter');
+const overallPctEl=document.getElementById('overallPct'), doneCountEl=document.getElementById('doneCount');
+const overallBarEl=document.getElementById('overallBar'), overallBarWrapEl=document.getElementById('overallBarWrap');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function refresh(){
+  const doneCount=ORDERED_TASKS.reduce((n,t)=>n+(done.has(t.id)?1:0),0);
+  const pct=total?Math.round(doneCount/total*100):0;
+  doneCountEl.textContent=doneCount+" / "+total;
+  overallPctEl.textContent=pct+"%";
+  overallBarEl.style.width=pct+"%";
+  overallBarWrapEl.setAttribute('aria-valuenow',String(pct));
+  STAGES.forEach((s,si)=>{
+    const ui=stageUI[si]; if(!ui) return;
+    const c=s.tasks.reduce((n,t)=>n+(done.has(t.id)?1:0),0);
+    const p=s.tasks.length?Math.round(c/s.tasks.length*100):0;
+    if(ui.pct)ui.pct.textContent=p+"%";
+    if(ui.count)ui.count.textContent=c+"/"+s.tasks.length;
+    if(ui.bar)ui.bar.style.width=p+"%";
+    if(ui.barWrap)ui.barWrap.setAttribute('aria-valuenow',String(p));
+  });
+}
+function applyFilter(){
+  const v=filterEl.value;
+  const isHidden=t=>{const isDone=done.has(t.id);return (v==="todo"&&isDone)||(v==="done"&&!isDone);};
+  taskEls.forEach(el=>{el.classList.toggle('hidden-task',isHidden({id:el.dataset.id}));});
+  STAGES.forEach((s,si)=>{
+    const ui=stageUI[si]; if(!ui||!ui.empty) return;
+    const anyVisible=s.tasks.some(t=>!isHidden(t));
+    ui.empty.style.display=anyVisible?"none":"block";
+  });
+}
+filterEl.addEventListener('change',applyFilter);
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+const resetLabelEl=document.getElementById('resetLabel');
+let resetArmed=false, resetArmTimer=null;
+function disarmReset(){resetArmed=false;if(resetArmTimer)clearTimeout(resetArmTimer);resetArmTimer=null;if(resetLabelEl)resetLabelEl.textContent='Reset all progress';}
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!resetArmed){
+    resetArmed=true;
+    if(resetLabelEl)resetLabelEl.textContent='Click again to confirm reset';
+    resetArmTimer=setTimeout(disarmReset,4000);
+    return;
+  }
+  disarmReset();
+  done.clear(); saveDone();
+  inputEls.forEach(i=>{i.checked=false;});
+  taskEls.forEach(e=>e.classList.remove('done'));
+  refresh(); applyFilter();
+});
+document.getElementById('continueBtn').addEventListener('click',()=>{
+  if(filterEl.value!=='all'){filterEl.value='all';applyFilter();}
+  const next=inputEls.find(i=>!i.checked);
+  const card=next?next.closest('.task'):null;
+  if(!card){
+    const msg="Roadmap complete \u2014 you're at professional level. Keep playing!";
+    const statusEl=document.getElementById('srStatus'); if(statusEl)statusEl.textContent=msg;
+    const lbl=document.getElementById('continueLabel');
+    if(lbl){lbl.textContent='Roadmap complete';setTimeout(()=>{lbl.textContent='Continue where I left off';},3000);}
+    return;
+  }
+  card.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:"center"});
+  card.style.borderColor="var(--gold)";
+  setTimeout(()=>{card.style.borderColor="";},2200);
+});
+refresh(); applyFilter();
+
+/* ---------- reference dropdowns ---------- */
+document.addEventListener('click',e=>{
+  const btn=e.target.closest?e.target.closest('.ref-toggle'):null; if(!btn) return;
+  const panel=document.getElementById(btn.dataset.refs); if(!panel) return;
+  const willOpen=panel.hidden;
+  if(willOpen) fillPanel(panel);
+  panel.hidden=!willOpen;
+  btn.setAttribute('aria-expanded',String(willOpen));
+  btn.classList.toggle('open',willOpen);
+  if(willOpen) openRefs.add(panel.id); else openRefs.delete(panel.id);
+  saveOpen();
+});
+function setAllRefs(open){
+  document.querySelectorAll('.ref-panel').forEach(p=>{
+    if(p.closest('.hidden-task')) return; /* don't mutate panels hidden by the task filter */
+    if(open) fillPanel(p);
+    p.hidden=!open;
+    const b=document.querySelector(`[data-refs="${p.id}"]`);
+    if(b){ b.setAttribute('aria-expanded',String(open)); b.classList.toggle('open',open); }
+    if(open) openRefs.add(p.id); else openRefs.delete(p.id);
+  });
+  saveOpen();
+}
+document.getElementById('expandRefs').addEventListener('click',()=>setAllRefs(true));
+document.getElementById('collapseRefs').addEventListener('click',()=>setAllRefs(false));
+
+/* ---------- floating theme toggle ---------- */
+const themeBtn=document.getElementById('themeToggle');
+function syncThemeBtn(){
+  const light=document.documentElement.dataset.theme==='light';
+  const label=light?'Switch to dark theme':'Switch to light theme';
+  themeBtn.setAttribute('aria-label',label);
+  themeBtn.title=label;
+}
+themeBtn.addEventListener('click',()=>{
+  const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+  document.documentElement.dataset.theme=next;
+  store.setRaw(LS.theme,next);
+  syncThemeBtn();
+});
+const systemThemeQuery=window.matchMedia('(prefers-color-scheme: light)');
+if(systemThemeQuery.addEventListener){
+  systemThemeQuery.addEventListener('change',e=>{
+    const saved=store.getRaw(LS.theme);
+    if(saved!=='light'&&saved!=='dark'){
+      document.documentElement.dataset.theme=e.matches?'light':'dark';
+      syncThemeBtn();
+    }
+  });
+}
+syncThemeBtn();
+
+/* ---------- shared audio: one context, created/resumed inside a user gesture ---------- */
+let audioCtx=null;
+function ensureAudio(){
+  try{
+    if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC();}
+    if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{});
+    return audioCtx;
+  }catch(e){return null;}
+}
+function playTone(freq,opts){
+  const o=Object.assign({type:'triangle',gainVal:.16,dur:.9,delay:0},opts||{});
+  const ctx=ensureAudio(); if(!ctx) return;
+  try{
+    const t0=ctx.currentTime+o.delay;
+    const osc=ctx.createOscillator(), g=ctx.createGain();
+    osc.type=o.type; osc.frequency.value=freq;
+    g.gain.setValueAtTime(o.gainVal,t0);
+    g.gain.exponentialRampToValueAtTime(.0001,t0+o.dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(t0); osc.stop(t0+o.dur+.05);
+  }catch(e){}
+}
+const midiFreq=m=>440*Math.pow(2,(m-69)/12);
+
+/* decorative hero piano strip (generated, not hand-written markup) */
+(()=>{const strip=document.getElementById('pianoStrip');if(!strip)return;const f=document.createDocumentFragment();for(let i=0;i<14;i++)f.appendChild(document.createElement('div'));strip.appendChild(f);})();
+
+/* ---------- chord explorer (keys are real buttons and play their note) ---------- */
+const NOTES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const pianoEl=document.getElementById('piano'), chipsEl=document.getElementById('chips'), infoEl=document.getElementById('chordInfo');
+const keyEls=[], chipEls=[];
+{
+  const frag=document.createDocumentFragment();
+  const blacks=[];
+  let whiteCount=0;
+  for(let midi=48;midi<=71;midi++){ /* C3..B4 */
+    const name=NOTES[midi%12], octave=Math.floor(midi/12)-1, isBlack=name.includes('#');
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className=isBlack?'bkey':'wkey';
+    btn.dataset.note=name; btn.dataset.midi=String(midi);
+    btn.setAttribute('aria-label',`Play ${name}${octave}`);
+    btn.textContent=name;
+    if(isBlack){ btn.style.left=`${(whiteCount/14*100)-2.1}%`; blacks.push(btn); }
+    else { frag.appendChild(btn); whiteCount++; }
+    keyEls.push(btn);
+  }
+  blacks.forEach(b=>frag.appendChild(b));
+  pianoEl.appendChild(frag);
+}
+pianoEl.addEventListener('click',e=>{
+  const k=e.target.closest?e.target.closest('button[data-midi]'):null; if(!k) return;
+  playTone(midiFreq(+k.dataset.midi),{dur:1});
+});
+function showChord(name){
+  const ch=CHORDS[name]; if(!ch) return;
+  chipEls.forEach(c=>c.classList.toggle('active',c.dataset.chord===name));
+  keyEls.forEach(k=>k.classList.toggle('hit',ch.notes.includes(k.dataset.note)));
+  const fingers=ch.fingers||(ch.notes.length===3?"1 – 3 – 5 (thumb, middle, pinky)":"1 – 3 – 5 + add top note with 2 or 4");
+  infoEl.innerHTML=`<span class="pill"><b>${esc(name)}</b> = ${ch.notes.map(esc).join(" · ")}</span><span class="pill">Fingers: ${esc(fingers)}</span><span class="pill">${esc(ch.use)}</span>`;
+}
+Object.keys(CHORDS).forEach(name=>{
+  const b=document.createElement('button'); b.type='button'; b.className="chip"; b.dataset.chord=name; b.textContent=name;
+  b.addEventListener('click',()=>showChord(name)); chipsEl.appendChild(b); chipEls.push(b);
+});
+showChord("C");
+
+/* ---------- practice timer (deadline-based, resumable, fraction-based segments) ---------- */
+const HOME_TITLE=document.title;
+let totalSec=45*60, remainMs=totalSec*1000, running=false, endAt=null, tick=null, currentSegment='';
+const disp=document.getElementById('timerDisplay'), lab=document.getElementById('timerLabel');
+const spLabel=document.querySelector('#startPause .btn-label');
+const setSP=t=>{ if(spLabel) spLabel.textContent=t; };
+const presetEls=[...document.querySelectorAll('.preset')];
+function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+":"+String(s%60).padStart(2,'0');}
+function draw(){const t=fmt(remainMs);disp.textContent=t;document.title=running?`${t} \u00b7 Piano practice`:HOME_TITLE;}
+function segmentFor(elapsedMs,totalMs){const f=totalMs>0?elapsedMs/totalMs:0;if(f<0.15)return 'Warm-up chords';if(f<0.35)return 'Ear game';if(f<0.85)return 'One song, slowly';return 'Improvise freely';}
+function updateSegmentLabel(force){
+  if(!running)return;
+  const seg=segmentFor(totalSec*1000-remainMs,totalSec*1000);
+  if(force||seg!==currentSegment){currentSegment=seg;lab.textContent=`Now: ${seg}`;}
+}
+function syncPresetActive(){presetEls.forEach(b=>b.classList.toggle('active',+b.dataset.min===totalSec/60));}
+function saveTimer(){store.set(LS.timer,{v:1,totalSec,remainMs:Math.round(Math.max(0,remainMs)),running,endAt:running?endAt:null});}
+function stopTick(){if(tick){clearInterval(tick);tick=null;}}
+function startTick(){stopTick();tick=setInterval(tickTimer,250);}
+function finishTimer(){
+  running=false;endAt=null;remainMs=0;stopTick();setSP('Start');
+  lab.textContent="Session done \u2014 tick today's skills above!";
+  draw();saveTimer();
+  [523,659,784].forEach((f,i)=>playTone(f,{type:'sine',gainVal:.12,dur:.5,delay:i*.18}));
+}
+function tickTimer(){
+  if(!running)return;
+  remainMs=endAt-Date.now();
+  if(remainMs<=0){remainMs=0;finishTimer();return;}
+  draw();updateSegmentLabel(false);
+}
+function loadTimer(){
+  const s=store.get(LS.timer,null);
+  if(!s||typeof s!=='object')return;
+  if([30,45,60,90].includes(s.totalSec)) totalSec=s.totalSec;
+  const maxMs=totalSec*1000;
+  if(typeof s.remainMs==='number'&&isFinite(s.remainMs)) remainMs=Math.min(maxMs,Math.max(0,s.remainMs));
+  let expiredWhileAway=false;
+  if(s.running&&typeof s.endAt==='number'&&isFinite(s.endAt)){
+    remainMs=Math.max(0,s.endAt-Date.now()); endAt=s.endAt;
+    if(remainMs>0){running=true;setSP('Pause');}
+    else{running=false;endAt=null;expiredWhileAway=true;}
+  }
+  syncPresetActive();
+  if(running){draw();updateSegmentLabel(true);startTick();}
+  else if(expiredWhileAway||remainMs===0){lab.textContent="Session done \u2014 tick today's skills above!";}
+  else if(remainMs<maxMs){setSP('Resume');lab.textContent='Paused \u2014 breathing counts too';}
+  draw();
+}
+presetEls.forEach(b=>b.addEventListener('click',()=>{
+  totalSec=+b.dataset.min*60; remainMs=totalSec*1000; running=false; endAt=null; currentSegment=''; stopTick();
+  syncPresetActive(); setSP('Start'); lab.textContent=b.dataset.min+" minute session ready"; draw(); saveTimer();
+}));
+document.getElementById('startPause').addEventListener('click',()=>{
+  if(running){
+    remainMs=Math.max(0,endAt-Date.now()); running=false; endAt=null; stopTick();
+    setSP('Resume'); lab.textContent='Paused \u2014 breathing counts too'; draw(); saveTimer(); return;
+  }
+  ensureAudio();
+  if(remainMs<=0) remainMs=totalSec*1000;
+  endAt=Date.now()+remainMs; running=true; setSP('Pause');
+  draw(); updateSegmentLabel(true); startTick(); saveTimer();
+});
+document.getElementById('timerReset').addEventListener('click',()=>{
+  running=false; endAt=null; remainMs=totalSec*1000; currentSegment=''; stopTick();
+  setSP('Start'); lab.textContent='Ready when you are'; draw(); store.remove(LS.timer);
+});
+window.addEventListener('pagehide',saveTimer);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveTimer();});
+loadTimer();
+draw();
+</script>
+</body>
+</html>
