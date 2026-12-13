@@ -23,6 +23,8 @@ check('svg sprite symbols present', html.includes('id="i-play"') && html.include
 check('timer is deadline-based', html.includes('endAt-Date.now()') && html.includes('segmentFor('));
 check('timer persists across reloads', html.includes('loadTimer()') && html.includes("addEventListener('pagehide'"));
 check('timer persists state with running', html.includes('piano-timer-v1'));
+check('piano synth voices + chord playback present', html.includes('function playPianoNote') && html.includes('function playChord') && html.includes('function noteOn') && html.includes('createConvolver') && html.includes("addEventListener('pointerdown'"));
+check('no legacy single-oscillator beep left', !html.includes('function playTone'));
 check('old segment logic gone', !html.includes('segAt'));
 check('stable slug ids + legacy migration', html.includes('slugify(') && html.includes('migratedTaskId') === false && html.includes('loadIdSet('));
 check('refs merged into objects (render uses task.refs)', html.includes('task.refs=') && !html.includes('TASK_REFS[idx]'));
@@ -36,4 +38,4 @@ if (failures.length) {
   console.error('FAIL:\n- ' + failures.join('\n- '));
   process.exit(1);
 }
-console.log('check.mjs: all checks passed (favicon, theme, no-emoji, timer, stable ids, storage, a11y, print, hygiene).');
+console.log('check.mjs: all checks passed (favicon, theme, no-emoji, timer, piano synth, stable ids, storage, a11y, print, hygiene).');

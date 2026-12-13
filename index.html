@@ -57,11 +57,12 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
   .chip{padding:8px 14px;font-size:14px}
   .chip.active{background:var(--gold);color:#1a1408;border-color:var(--gold)}
-  .piano{position:relative;height:150px;display:flex;margin:16px 0 8px;user-select:none}
+  .piano{position:relative;height:150px;display:flex;margin:16px 0 8px;user-select:none;touch-action:manipulation}
   .wkey{flex:1;background:linear-gradient(#fffaf0,#e9e0c8);border:1px solid #999;border-radius:0 0 6px 6px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px;color:#777;font-size:11px;font-weight:700;font-family:inherit}
   .wkey.hit{background:linear-gradient(#ffe1a0,#d4a24e);color:#4a3205}
   .bkey{position:absolute;top:0;width:4.2%;height:60%;background:linear-gradient(#3a3a3a,#050505);border:1px solid #000;border-radius:0 0 5px 5px;z-index:3;color:#ccc;font-size:9px;display:flex;align-items:flex-end;justify-content:center;padding:0 0 5px;font-family:inherit}
   .bkey.hit{background:linear-gradient(#e8b45a,#9a6b1f);color:#1a1200}
+  .piano button.pressed{filter:brightness(.88);box-shadow:inset 0 0 0 2px rgba(0,0,0,.28)}
   .chord-info{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
   .pill{background:var(--pill);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
   .pill b{color:var(--gold2)}
@@ -247,11 +248,11 @@
     <!-- CHORD EXPLORER -->
     <section class="card">
       <h2><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg><span>Chord Explorer</span></h2>
-      <p class="sub">This replaces sheet music. Tap a chord, see its keys. Learn these 12 and you can play most pop songs.</p>
+      <p class="sub">This replaces sheet music. Tap a chord to hear it and see its keys. Learn these 12 and you can play most pop songs.</p>
       <div class="chips" id="chips"></div>
       <div class="piano" id="piano"></div>
       <div class="chord-info" id="chordInfo"></div>
-      <p class="sub" style="margin-top:12px">Keyboard tip: gold/black highlighted keys = press these. Middle keys around C4 sound best to start.</p>
+      <p class="sub" style="margin-top:12px">Hold a piano key to hear it ring — release to damp it, just like a real piano. Tap a chord name to hear the whole chord.</p>
     </section>
 
     <!-- DAILY PRACTICE -->
@@ -672,29 +673,85 @@ if(systemThemeQuery.addEventListener){
 }
 syncThemeBtn();
 
-/* ---------- shared audio: one context, created/resumed inside a user gesture ---------- */
-let audioCtx=null;
+/* ---------- piano synth: one context, created/resumed inside a user gesture.
+   Additive partials + slight inharmonicity + hammer noise + generated room
+   reverb and compression give a piano-like tone with no audio samples. ---------- */
+let audioCtx=null, masterGain=null, reverbSend=null, noiseBuffer=null;
+const activeNotes=new Map(), pointerNotes=new Map();
+const midiFreq=m=>440*Math.pow(2,(m-69)/12);
+function makeImpulseResponse(ctx,duration,decay){
+  const rate=ctx.sampleRate, len=Math.max(1,Math.floor(rate*duration)), buf=ctx.createBuffer(2,len,rate);
+  for(let ch=0;ch<2;ch++){const data=buf.getChannelData(ch);for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);}
+  return buf;
+}
+function getNoiseBuffer(ctx){
+  if(noiseBuffer)return noiseBuffer;
+  const len=Math.floor(ctx.sampleRate*.08), buf=ctx.createBuffer(1,len,ctx.sampleRate), data=buf.getChannelData(0);
+  for(let i=0;i<len;i++)data[i]=Math.random()*2-1;
+  noiseBuffer=buf; return buf;
+}
 function ensureAudio(){
   try{
     if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC();}
+    if(audioCtx&&!masterGain){
+      masterGain=audioCtx.createGain(); masterGain.gain.value=.9;
+      const comp=audioCtx.createDynamicsCompressor();
+      comp.threshold.value=-18; comp.knee.value=18; comp.ratio.value=4; comp.attack.value=.003; comp.release.value=.24;
+      masterGain.connect(comp); comp.connect(audioCtx.destination);
+      try{
+        reverbSend=audioCtx.createGain(); reverbSend.gain.value=.16;
+        const verb=audioCtx.createConvolver(); verb.buffer=makeImpulseResponse(audioCtx,1.8,2.4);
+        reverbSend.connect(verb); verb.connect(masterGain);
+      }catch(e){reverbSend=null;}
+    }
     if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{});
     return audioCtx;
   }catch(e){return null;}
 }
-function playTone(freq,opts){
-  const o=Object.assign({type:'triangle',gainVal:.16,dur:.9,delay:0},opts||{});
-  const ctx=ensureAudio(); if(!ctx) return;
-  try{
-    const t0=ctx.currentTime+o.delay;
-    const osc=ctx.createOscillator(), g=ctx.createGain();
-    osc.type=o.type; osc.frequency.value=freq;
-    g.gain.setValueAtTime(o.gainVal,t0);
-    g.gain.exponentialRampToValueAtTime(.0001,t0+o.dur);
-    osc.connect(g); g.connect(ctx.destination);
-    osc.start(t0); osc.stop(t0+o.dur+.05);
-  }catch(e){}
+function stopVoice(voice,release){
+  if(!voice||voice.stopped||!audioCtx)return; voice.stopped=true;
+  const t=audioCtx.currentTime;
+  try{voice.gain.gain.cancelScheduledValues(t);voice.gain.gain.setTargetAtTime(.0001,t,Math.max(.015,release/3));}catch(e){}
+  voice.nodes.forEach(n=>{try{n.stop(t+release+.08);}catch(e){}});
 }
-const midiFreq=m=>440*Math.pow(2,(m-69)/12);
+function releasePianoNote(midi,voice){
+  const v=voice||activeNotes.get(midi); if(!v)return;
+  if(activeNotes.get(midi)===v)activeNotes.delete(midi);
+  stopVoice(v,.09);
+}
+function noteOn(midi,opts){
+  const o=Object.assign({velocity:.72,delay:0},opts||{});
+  const ctx=ensureAudio(); if(!ctx||!masterGain)return null;
+  const old=activeNotes.get(midi); if(old){stopVoice(old,.03);activeNotes.delete(midi);}
+  const t0=ctx.currentTime+o.delay, freq=midiFreq(midi);
+  const out=ctx.createGain(); out.gain.value=o.velocity*.55;
+  const filter=ctx.createBiquadFilter(); filter.type='lowpass'; filter.Q.value=.4;
+  filter.frequency.value=Math.min(9500,850+freq*3.5+o.velocity*2600);
+  filter.connect(out); out.connect(masterGain); if(reverbSend)out.connect(reverbSend);
+  const voice={gain:out,nodes:[],stopped:false}; activeNotes.set(midi,voice);
+  const baseDur=midi<57?3:midi<69?2.4:1.7;
+  [[1,1,1],[2,.52,.62],[3,.25,.42],[4,.12,.29],[5,.06,.2],[6,.03,.14]].forEach(([n,amp,decayScale])=>{
+    const osc=ctx.createOscillator(), g=ctx.createGain(), dur=baseDur*decayScale;
+    osc.type='sine'; osc.frequency.value=freq*n*(1+.00008*n*n);
+    g.gain.setValueAtTime(0,t0);
+    g.gain.linearRampToValueAtTime(amp,t0+.004+n*.0006);
+    g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+    osc.connect(g); g.connect(filter);
+    osc.start(t0); osc.stop(t0+dur+.08); voice.nodes.push(osc);
+  });
+  try{ /* short hammer thump */
+    const src=ctx.createBufferSource(); src.buffer=getNoiseBuffer(ctx);
+    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=Math.min(4200,Math.max(350,freq*2)); bp.Q.value=.8;
+    const ng=ctx.createGain(); ng.gain.setValueAtTime(.16*o.velocity,t0); ng.gain.exponentialRampToValueAtTime(.0001,t0+.045);
+    src.connect(bp); bp.connect(ng); ng.connect(filter); src.start(t0); src.stop(t0+.06); voice.nodes.push(src);
+  }catch(e){}
+  return voice;
+}
+function playPianoNote(midi,opts){
+  const o=Object.assign({holdDur:1.35},opts||{}), voice=noteOn(midi,o); if(!voice)return null;
+  setTimeout(()=>releasePianoNote(midi,voice),Math.max(0,(o.delay||0)+o.holdDur)*1000);
+  return voice;
+}
 
 /* decorative hero piano strip (generated, not hand-written markup) */
 (()=>{const strip=document.getElementById('pianoStrip');if(!strip)return;const f=document.createDocumentFragment();for(let i=0;i<14;i++)f.appendChild(document.createElement('div'));strip.appendChild(f);})();
@@ -722,9 +779,27 @@ const keyEls=[], chipEls=[];
   blacks.forEach(b=>frag.appendChild(b));
   pianoEl.appendChild(frag);
 }
+function releasePointerNote(e){
+  const midi=pointerNotes.get(e.pointerId); if(midi===undefined)return;
+  pointerNotes.delete(e.pointerId); releasePianoNote(midi);
+  const k=pianoEl.querySelector(`button[data-midi="${midi}"]`); if(k)k.classList.remove('pressed');
+}
+pianoEl.addEventListener('pointerdown',e=>{
+  const k=e.target.closest?e.target.closest('button[data-midi]'):null; if(!k)return;
+  const midi=+k.dataset.midi;
+  pointerNotes.set(e.pointerId,midi); k.classList.add('pressed');
+  noteOn(midi,{velocity:.78});
+});
+pianoEl.addEventListener('pointerup',releasePointerNote);
+pianoEl.addEventListener('pointercancel',releasePointerNote);
+window.addEventListener('pointerup',releasePointerNote);
+window.addEventListener('pointercancel',releasePointerNote);
 pianoEl.addEventListener('click',e=>{
-  const k=e.target.closest?e.target.closest('button[data-midi]'):null; if(!k) return;
-  playTone(midiFreq(+k.dataset.midi),{dur:1});
+  if(e.detail!==0)return; /* pointer presses already sounded on pointerdown; this is keyboard activation */
+  const k=e.target.closest?e.target.closest('button[data-midi]'):null; if(!k)return;
+  const midi=+k.dataset.midi;
+  k.classList.add('pressed'); playPianoNote(midi,{velocity:.78,holdDur:1.5});
+  setTimeout(()=>k.classList.remove('pressed'),180);
 });
 function showChord(name){
   const ch=CHORDS[name]; if(!ch) return;
@@ -733,9 +808,24 @@ function showChord(name){
   const fingers=ch.fingers||(ch.notes.length===3?"1 – 3 – 5 (thumb, middle, pinky)":"1 – 3 – 5 + add top note with 2 or 4");
   infoEl.innerHTML=`<span class="pill"><b>${esc(name)}</b> = ${ch.notes.map(esc).join(" · ")}</span><span class="pill">Fingers: ${esc(fingers)}</span><span class="pill">${esc(ch.use)}</span>`;
 }
+function chordMidis(name){
+  const ch=CHORDS[name]; if(!ch||!ch.notes||!ch.notes.length)return [];
+  const rootPc=NOTES.indexOf(ch.notes[0]); if(rootPc<0)return [];
+  let prev=rootPc+48; while(prev<53)prev+=12; while(prev>64)prev-=12;
+  const midis=[prev];
+  for(const note of ch.notes.slice(1)){
+    const pc=NOTES.indexOf(note); if(pc<0)continue;
+    let m=prev+1; while(m%12!==pc)m++;
+    midis.push(m); prev=m;
+  }
+  return midis;
+}
+function playChord(name){
+  chordMidis(name).forEach((m,i)=>playPianoNote(m,{delay:i*.012,velocity:i===0?.62:.55,holdDur:1.9}));
+}
 Object.keys(CHORDS).forEach(name=>{
   const b=document.createElement('button'); b.type='button'; b.className="chip"; b.dataset.chord=name; b.textContent=name;
-  b.addEventListener('click',()=>showChord(name)); chipsEl.appendChild(b); chipEls.push(b);
+  b.addEventListener('click',()=>{showChord(name);playChord(name);}); chipsEl.appendChild(b); chipEls.push(b);
 });
 showChord("C");
 
@@ -762,7 +852,7 @@ function finishTimer(){
   running=false;endAt=null;remainMs=0;stopTick();setSP('Start');
   lab.textContent="Session done \u2014 tick today's skills above!";
   draw();saveTimer();
-  [523,659,784].forEach((f,i)=>playTone(f,{type:'sine',gainVal:.12,dur:.5,delay:i*.18}));
+  [72,76,79].forEach((m,i)=>playPianoNote(m,{delay:i*.16,velocity:.5,holdDur:.8}));
 }
 function tickTimer(){
   if(!running)return;
